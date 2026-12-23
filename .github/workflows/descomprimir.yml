@@ -1,0 +1,24 @@
+name: Descomprimir sitio
+on:
+  push:
+    paths: ['sitio.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  descomprimir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir sitio.zip
+        run: |
+          unzip -o sitio.zip -d .
+          git rm -q sitio.zip
+          touch .nojekyll
+      - name: Guardar archivos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Descomprimir sitio de tarjetas navideñas"
+          git push
