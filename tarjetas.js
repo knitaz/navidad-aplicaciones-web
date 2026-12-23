@@ -1,9 +1,9 @@
 // ===== Configuración (edita solo estas líneas) =====
 // Enlace del formulario de votación (Google Forms). Déjalo vacío mientras no exista.
-const VOTO_URL = '';
+const VOTO_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSc41QQXDsc4irXg5FgaJBFM-B50VtcJk-yhv2bRqsAJ2ekOqg/viewform';
 // Para que cada botón "Votar" abra el formulario con la tarjeta ya marcada:
 // en Google Forms › ⋮ › "Obtener enlace prellenado", copia el número de entry (p. ej. 'entry.123456789').
-const VOTO_ENTRY = '';
+const VOTO_ENTRY = 'entry.1483643874';
 // Fecha de cierre que se muestra en la página.
 const CIERRE = 'el 5 de enero de 2027 a las 23:59';
 
