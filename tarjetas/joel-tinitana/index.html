@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071c29">
+  <meta name="description" content="Un saludo navideño animado para toda la comunidad de la Escuela Politécnica Nacional.">
+  <title>Navidad Politécnica | Una tarjeta especial</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#saludo">Ir al saludo navideño</a>
+  <main class="card" id="tarjeta">
+    <input class="control-input" type="checkbox" id="pausar">
+    <header class="topbar">
+      <a class="brand" href="#tarjeta" aria-label="Navidad Politécnica, inicio">
+        <span class="brand-star" aria-hidden="true">✳</span>
+        <span>Navidad <strong>Politécnica</strong></span>
+      </a>
+      <div class="controls">
+        <a class="button download-gif" href="assets/tarjeta-navidad.gif" download="Tarjeta_Navidad_Politecnica.gif"><span aria-hidden="true">↓</span> Descargar GIF</a>
+        <a class="button show-message" href="#saludo">Ver saludo <span aria-hidden="true">↗</span></a>
+        <label class="button pause-button" for="pausar"><span class="pause-symbol" aria-hidden="true"></span><span class="pause-label">Pausar</span><span class="play-label">Continuar</span></label>
+      </div>
+    </header>
+
+    <section class="stage" aria-label="Tarjeta animada: un ingeniero escribe código y aparece un mensaje navideño">
+      <div class="room" aria-hidden="true">
+        <div class="camera">
+          <div class="wall-glow"></div>
+          <div class="window">
+            <div class="window-sky">
+              <div class="moon"></div>
+              <div class="mountain mountain-one"></div><div class="mountain mountain-two"></div>
+              <div class="mountain mountain-three"></div>
+              <div class="city"></div>
+              <div class="window-snow"></div>
+            </div>
+            <div class="window-bars"></div>
+            <div class="window-sill"></div>
+          </div>
+          <div class="garland">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="wall-print"><span>&lt;/&gt;</span><small>INNOVAR</small></div>
+          <div class="floor"></div>
+          <div class="floor-light"></div>
+
+          <div class="tree">
+            <div class="tree-halo"></div><div class="tree-star">✦</div>
+            <div class="tree-tier tier-one"></div><div class="tree-tier tier-two"></div><div class="tree-tier tier-three"></div>
+            <div class="tree-ribbon ribbon-one"></div><div class="tree-ribbon ribbon-two"></div>
+            <div class="ornaments"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="trunk"></div>
+          </div>
+          <div class="gift gift-red"><i></i></div>
+          <div class="gift gift-gold"><i></i></div>
+
+          <div class="desk">
+            <div class="desk-top"></div><div class="desk-front"></div>
+            <div class="desk-leg leg-left"></div><div class="desk-leg leg-right"></div>
+            <div class="keyboard"><i></i><i></i><i></i></div>
+            <div class="mug"><span>♥</span></div><div class="steam"></div>
+            <div class="monitor">
+              <div class="monitor-frame">
+                <div class="monitor-screen">
+                  <div class="editor-top"><span></span><span></span><span></span><b>navidad.css</b></div>
+                  <div class="code">
+                    <p class="code-line line1"><em>/* Navidad Politécnica */</em></p>
+                    <p class="code-line line2"><strong>.comunidad</strong> {</p>
+                    <p class="code-line line3">&nbsp;&nbsp;<i>amor</i>: infinito;</p>
+                    <p class="code-line line4">&nbsp;&nbsp;<i>esperanza</i>: 100%;</p>
+                    <p class="code-line line5">&nbsp;&nbsp;<i>unión</i>: siempre;</p>
+                    <p class="code-line line6">} <span class="caret">▋</span></p>
+                    <p class="terminal"><span>✓</span> Compartiendo alegría...</p>
+                  </div>
+                </div>
+              </div>
+              <div class="monitor-neck"></div><div class="monitor-base"></div>
+            </div>
+            <div class="lamp">
+              <div class="lamp-post"></div><div class="lamp-shade"></div><div class="lamp-shine"></div><div class="lamp-base"></div>
+            </div>
+          </div>
+
+          <div class="chair">
+            <div class="chair-back"></div><div class="chair-seat"></div><div class="chair-stem"></div><div class="chair-foot"></div>
+          </div>
+          <div class="engineer"></div>
+          <div class="light-lines"></div>
+        </div>
+        <div class="scene-caption"><span class="live-dot"></span> Compilando un deseo navideño<span class="dots">...</span></div>
+      </div>
+
+      <article class="greeting" id="saludo" aria-labelledby="titulo-saludo">
+        <div class="greeting-frame">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="greeting-content">
+            <div class="star-emblem" aria-hidden="true"><span>✧</span><span>✦</span><span>✧</span></div>
+            <p class="eyebrow">Un deseo para toda la comunidad politécnica</p>
+            <h1 id="titulo-saludo">¡Feliz <em>Navidad!</em></h1>
+            <div class="divider" aria-hidden="true"><span></span><b>❄</b><span></span></div>
+            <p class="wish">Que la paz, la alegría y la unión iluminen sus hogares, y que el nuevo año nos inspire a seguir aprendiendo, creando e innovando juntos.</p>
+            <p class="signature">Escuela Politécnica Nacional <span aria-hidden="true">·</span> Quito, Ecuador</p>
+            <p class="code-signature" aria-hidden="true">&lt; con cariño, de corazón /&gt;</p>
+            <a class="return" href="#tarjeta">← Volver a la animación</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="snow" aria-hidden="true">
+        <i style="--x:95.8%;--s:2.1px;--d:8.3s;--delay:-19.0s;--drift:-35px;--o:0.37"></i>
+        <i style="--x:65.1%;--s:2.8px;--d:17.8s;--delay:-4.4s;--drift:51px;--o:0.50"></i>
+        <i style="--x:60.1%;--s:4.8px;--d:15.5s;--delay:-17.6s;--drift:23px;--o:0.33"></i>
+        <i style="--x:88.1%;--s:3.6px;--d:11.4s;--delay:-3.6s;--drift:38px;--o:0.66"></i>
+        <i style="--x:93.8%;--s:4.2px;--d:18.6s;--delay:-10.8s;--drift:22px;--o:0.68"></i>
+        <i style="--x:25.8%;--s:4.9px;--d:11.4s;--delay:-14.8s;--drift:50px;--o:0.70"></i>
+        <i style="--x:14.2%;--s:4.4px;--d:15.3s;--delay:-3.5s;--drift:-50px;--o:0.63"></i>
+        <i style="--x:3.2%;--s:4.7px;--d:13.6s;--delay:-9.8s;--drift:-10px;--o:0.71"></i>
+        <i style="--x:91.6%;--s:2.6px;--d:12.1s;--delay:-11.1s;--drift:-22px;--o:0.67"></i>
+        <i style="--x:54.3%;--s:3.1px;--d:15.4s;--delay:-10.0s;--drift:-45px;--o:0.92"></i>
+        <i style="--x:35.6%;--s:3.1px;--d:12.4s;--delay:-17.7s;--drift:50px;--o:0.62"></i>
+        <i style="--x:40.1%;--s:1.9px;--d:17.9s;--delay:-3.3s;--drift:5px;--o:0.52"></i>
+        <i style="--x:32.8%;--s:2.8px;--d:10.1s;--delay:-0.7s;--drift:4px;--o:0.79"></i>
+        <i style="--x:64.7%;--s:2.3px;--d:15.6s;--delay:-1.0s;--drift:-10px;--o:0.81"></i>
+        <i style="--x:92.1%;--s:3.2px;--d:17.3s;--delay:-9.5s;--drift:3px;--o:0.66"></i>
+        <i style="--x:99.1%;--s:4.1px;--d:13.2s;--delay:-13.8s;--drift:16px;--o:0.52"></i>
+        <i style="--x:78.4%;--s:4.4px;--d:14.7s;--delay:-17.9s;--drift:-53px;--o:0.61"></i>
+        <i style="--x:63.5%;--s:2.8px;--d:9.9s;--delay:-13.1s;--drift:-7px;--o:0.47"></i>
+        <i style="--x:4.2%;--s:4.9px;--d:11.9s;--delay:-2.2s;--drift:-31px;--o:0.46"></i>
+        <i style="--x:86.6%;--s:2.2px;--d:11.0s;--delay:-1.8s;--drift:-3px;--o:0.43"></i>
+        <i style="--x:34.4%;--s:4.1px;--d:18.2s;--delay:-15.8s;--drift:-51px;--o:0.53"></i>
+        <i style="--x:84.9%;--s:1.7px;--d:10.2s;--delay:-9.3s;--drift:-13px;--o:0.77"></i>
+        <i style="--x:71.8%;--s:3.2px;--d:10.7s;--delay:-4.4s;--drift:-26px;--o:0.34"></i>
+        <i style="--x:66.6%;--s:2.1px;--d:17.8s;--delay:-12.3s;--drift:-49px;--o:0.61"></i>
+        <i style="--x:60.4%;--s:1.7px;--d:13.4s;--delay:-0.6s;--drift:29px;--o:0.30"></i>
+        <i style="--x:63.2%;--s:5.0px;--d:17.3s;--delay:-4.4s;--drift:4px;--o:0.39"></i>
+        <i style="--x:34.2%;--s:4.5px;--d:17.0s;--delay:-0.2s;--drift:-13px;--o:0.70"></i>
+        <i style="--x:17.5%;--s:4.3px;--d:17.8s;--delay:-10.5s;--drift:-15px;--o:0.83"></i>
+        <i style="--x:51.3%;--s:2.2px;--d:11.1s;--delay:-3.0s;--drift:37px;--o:0.62"></i>
+        <i style="--x:69.7%;--s:4.4px;--d:18.7s;--delay:-3.6s;--drift:-10px;--o:0.84"></i>
+        <i style="--x:76.2%;--s:2.9px;--d:15.2s;--delay:-3.7s;--drift:-37px;--o:0.33"></i>
+        <i style="--x:38.0%;--s:2.4px;--d:13.7s;--delay:-18.4s;--drift:-38px;--o:0.65"></i>
+        <i style="--x:86.5%;--s:3.6px;--d:13.8s;--delay:-14.6s;--drift:-53px;--o:0.89"></i>
+        <i style="--x:68.6%;--s:4.3px;--d:17.1s;--delay:-1.9s;--drift:-48px;--o:0.41"></i>
+        <i style="--x:50.5%;--s:4.8px;--d:18.0s;--delay:-7.8s;--drift:13px;--o:0.76"></i>
+        <i style="--x:33.2%;--s:4.9px;--d:18.4s;--delay:-13.8s;--drift:44px;--o:0.80"></i>
+        <i style="--x:65.2%;--s:2.7px;--d:11.1s;--delay:-4.5s;--drift:-49px;--o:0.87"></i>
+        <i style="--x:29.8%;--s:1.7px;--d:11.5s;--delay:-2.0s;--drift:-6px;--o:0.51"></i>
+        <i style="--x:17.5%;--s:3.2px;--d:12.6s;--delay:-6.7s;--drift:34px;--o:0.49"></i>
+        <i style="--x:54.1%;--s:4.6px;--d:18.5s;--delay:-7.1s;--drift:-51px;--o:0.89"></i>
+        <i style="--x:51.4%;--s:2.3px;--d:9.4s;--delay:-4.5s;--drift:-21px;--o:0.39"></i>
+        <i style="--x:4.9%;--s:5.0px;--d:17.0s;--delay:-2.2s;--drift:-2px;--o:0.80"></i>
+        <i style="--x:50.4%;--s:1.8px;--d:11.7s;--delay:-7.2s;--drift:46px;--o:0.66"></i>
+        <i style="--x:45.9%;--s:3.7px;--d:8.5s;--delay:-13.0s;--drift:34px;--o:0.72"></i>
+        <i style="--x:36.1%;--s:2.6px;--d:8.1s;--delay:-1.6s;--drift:-38px;--o:0.58"></i>
+        <i style="--x:77.8%;--s:2.3px;--d:13.2s;--delay:-12.1s;--drift:14px;--o:0.31"></i>
+        <i style="--x:92.1%;--s:3.6px;--d:11.3s;--delay:-4.5s;--drift:21px;--o:0.88"></i>
+        <i style="--x:33.7%;--s:3.0px;--d:14.1s;--delay:-3.3s;--drift:-10px;--o:0.87"></i>
+      </div>
+      <div class="frame-vignette" aria-hidden="true"></div>
+    </section>
+
+  </main>
+</body>
+</html>

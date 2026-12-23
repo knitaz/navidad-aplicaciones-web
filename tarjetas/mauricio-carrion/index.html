@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Navidad! · Facultad de Ingeniería de Sistemas · EPN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Paleta institucional festiva (EPN + Navidad elegante) */
+      --bg-night-deep: #040b1a;
+      --bg-night-mid: #081838;
+      --bg-night-epn: #0d2454;
+
+      --gold-soft: #f7e3ab;
+      --gold-main: #e6c168;
+      --gold-rich: #c59538;
+      --gold-glow: rgba(240, 200, 108, 0.55);
+
+      --crimson-bright: #d42b3c;
+      --crimson-main: #b31d2c;
+      --crimson-deep: #851220;
+
+      --snow-pure: #ffffff;
+      --snow-soft: #f2f6fc;
+      --snow-muted: rgba(236, 243, 255, 0.78);
+
+      --glass-bg: linear-gradient(
+        158deg,
+        rgba(14, 34, 74, 0.76) 0%,
+        rgba(8, 21, 50, 0.86) 52%,
+        rgba(12, 27, 60, 0.82) 100%
+      );
+      --glass-border: rgba(235, 198, 114, 0.34);
+      --glass-border-lit: rgba(246, 216, 138, 0.62);
+
+      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--snow-soft);
+      background:
+        radial-gradient(ellipse 85% 65% at 50% 18%, rgba(23, 56, 122, 0.68) 0%, transparent 66%),
+        radial-gradient(ellipse 70% 55% at 50% 85%, rgba(16, 36, 82, 0.52) 0%, transparent 70%),
+        linear-gradient(180deg, #061430 0%, #07193c 42%, #040c1e 100%);
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Resplandores cálidos ambientales de fondo */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .ambient-glow::before,
+    .ambient-glow::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      transition: opacity 1.4s ease, transform 1.6s ease;
+    }
+
+    .ambient-glow::before {
+      width: min(82vw, 760px);
+      height: min(76vh, 660px);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%) scale(0.95);
+      background: radial-gradient(
+        circle,
+        rgba(232, 188, 96, 0.16) 0%,
+        rgba(204, 146, 56, 0.07) 42%,
+        transparent 72%
+      );
+      opacity: 0.72;
+    }
+
+    .ambient-glow::after {
+      width: min(70vw, 560px);
+      height: min(55vh, 460px);
+      bottom: -14%;
+      right: -8%;
+      background: radial-gradient(
+        circle,
+        rgba(186, 34, 52, 0.13) 0%,
+        rgba(186, 34, 52, 0.04) 48%,
+        transparent 72%
+      );
+      opacity: 0.65;
+    }
+
+    body.spirit-lit .ambient-glow::before {
+      opacity: 1;
+      transform: translate(-50%, -52%) scale(1.08);
+      background: radial-gradient(
+        circle,
+        rgba(246, 206, 114, 0.25) 0%,
+        rgba(218, 160, 62, 0.11) 45%,
+        transparent 74%
+      );
+    }
+
+    body.spirit-lit .ambient-glow::after {
+      opacity: 0.95;
+    }
+
+    /* Capas de Canvas: nieve (fondo) y destellos (frente) */
+    #snow-canvas,
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #snow-canvas {
+      z-index: 2;
+    }
+
+    #sparkle-canvas {
+      z-index: 25;
+    }
+
+    /* Guirnalda superior de luces navideñas cálidas */
+    .garland-wrap {
+      position: fixed;
+      top: -2px;
+      left: 0;
+      width: 100%;
+      height: clamp(62px, 8.6vh, 94px);
+      pointer-events: none;
+      z-index: 15;
+      overflow: visible;
+    }
+
+    .garland-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .garland-wire {
+      fill: none;
+      stroke: rgba(210, 178, 118, 0.36);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+
+    .garland-bulb-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: garlandTwinkle var(--dur, 3.6s) ease-in-out infinite;
+      animation-delay: var(--del, 0s);
+    }
+
+    .garland-bulb-glass {
+      animation: garlandCore var(--dur, 3.6s) ease-in-out infinite;
+      animation-delay: var(--del, 0s);
+    }
+
+    body.spirit-lit .garland-bulb-halo {
+      filter: brightness(1.28);
+    }
+
+    @keyframes garlandTwinkle {
+      0%, 100% {
+        opacity: 0.42;
+        transform: scale(0.86);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.14);
+      }
+    }
+
+    @keyframes garlandCore {
+      0%, 100% {
+        opacity: 0.72;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Contenedor principal centrado */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(50px, 7.2vh, 76px) clamp(14px, 3vw, 28px) clamp(16px, 2.6vh, 28px);
+    }
+
+    /* Tarjeta principal Glassmorphism */
+    .card {
+      position: relative;
+      width: min(100%, 548px);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: clamp(18px, 2.8vh, 30px) clamp(20px, 3.6vw, 38px) clamp(16px, 2.3vh, 24px);
+      text-align: center;
+      box-shadow:
+        0 26px 65px rgba(2, 7, 19, 0.72),
+        0 4px 20px rgba(2, 8, 22, 0.45),
+        inset 0 1px 0 rgba(255, 245, 218, 0.18),
+        inset 0 0 36px rgba(232, 190, 98, 0.04);
+      transition: border-color 1s ease, box-shadow 1.2s ease, transform 0.6s ease;
+      overflow: hidden;
+      animation: cardEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    body.spirit-lit .card {
+      border-color: var(--glass-border-lit);
+      box-shadow:
+        0 28px 72px rgba(2, 7, 19, 0.76),
+        0 0 42px rgba(235, 192, 98, 0.17),
+        inset 0 1px 0 rgba(255, 247, 222, 0.3),
+        inset 0 0 46px rgba(238, 196, 102, 0.09);
+    }
+
+    /* Marco interior fino dorado */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 18px;
+      border: 1px solid rgba(240, 206, 128, 0.14);
+      pointer-events: none;
+      transition: border-color 1s ease;
+    }
+
+    body.spirit-lit .card::before {
+      border-color: rgba(246, 216, 138, 0.28);
+    }
+
+    /* Destello sutil superior dentro de la tarjeta */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      width: 340px;
+      height: 220px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(246, 210, 122, 0.14) 0%, transparent 72%);
+      pointer-events: none;
+      opacity: 0.65;
+      transition: opacity 1.1s ease;
+    }
+
+    body.spirit-lit .card::after {
+      opacity: 1;
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Detalles ornamentales en las esquinas de la tarjeta */
+    .corner-ornament {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      opacity: 0.45;
+      transition: opacity 0.9s ease;
+    }
+
+    body.spirit-lit .corner-ornament {
+      opacity: 0.8;
+    }
+
+    .corner-tl { top: 13px; left: 13px; }
+    .corner-tr { top: 13px; right: 13px; transform: scaleX(-1); }
+    .corner-bl { bottom: 13px; left: 13px; transform: scaleY(-1); }
+    .corner-br { bottom: 13px; right: 13px; transform: scale(-1, -1); }
+
+    /* Botón discreto de silencio / sonido */
+    .sound-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 6;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(235, 198, 114, 0.28);
+      background: rgba(8, 22, 52, 0.62);
+      color: var(--gold-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+    }
+
+    .sound-toggle:hover {
+      background: rgba(20, 44, 94, 0.85);
+      border-color: rgba(246, 216, 138, 0.62);
+      transform: scale(1.06);
+    }
+
+    .sound-toggle:focus-visible {
+      outline: 2px solid var(--gold-main);
+      outline-offset: 2px;
+    }
+
+    .sound-toggle svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .sound-toggle .icon-muted {
+      display: none;
+    }
+
+    .sound-toggle.is-muted {
+      color: rgba(236, 243, 255, 0.56);
+      border-color: rgba(236, 243, 255, 0.2);
+    }
+
+    .sound-toggle.is-muted .icon-sound {
+      display: none;
+    }
+
+    .sound-toggle.is-muted .icon-muted {
+      display: block;
+    }
+
+    /* 1. Encabezado institucional */
+    .card-header {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: clamp(6px, 1vh, 10px);
+      padding: 0 28px;
+      max-width: 100%;
+    }
+
+    .header-line {
+      width: clamp(14px, 3vw, 28px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(235, 198, 114, 0.75));
+      flex-shrink: 0;
+    }
+
+    .header-line.right {
+      background: linear-gradient(270deg, transparent, rgba(235, 198, 114, 0.75));
+    }
+
+    .header-text {
+      font-size: clamp(0.66rem, 1.35vw, 0.76rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      line-height: 1.3;
+    }
+
+    /* 2. Ilustración central del árbol de Navidad */
+    .tree-scene {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: clamp(2px, 0.6vh, 6px) auto clamp(4px, 0.9vh, 10px);
+    }
+
+    .tree-svg {
+      width: auto;
+      height: clamp(134px, 21vh, 192px);
+      max-width: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 12px 22px rgba(2, 8, 22, 0.55));
+    }
+
+    /* Estados de animación del árbol */
+    .tree-aura {
+      opacity: 0.22;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 1.4s ease, transform 1.4s ease;
+    }
+
+    body.spirit-lit .tree-aura {
+      opacity: 0.92;
+      transform: scale(1.06);
+    }
+
+    .tree-garland-ribbon {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 0;
+      opacity: 0.42;
+      transition: opacity 1s ease, filter 1s ease;
+    }
+
+    body.spirit-lit .tree-garland-ribbon {
+      opacity: 0.95;
+      filter: drop-shadow(0 0 5px rgba(246, 212, 126, 0.65));
+    }
+
+    /* Luces del árbol que se encienden progresivamente */
+    .tree-light {
+      opacity: 0.22;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.76);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tree-light .light-halo {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.7s ease;
+    }
+
+    .tree-light.is-on {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .tree-light.is-on .light-halo {
+      opacity: 0.92;
+      animation: treeBulbPulse var(--pulse-dur, 2.8s) ease-in-out infinite;
+      animation-delay: var(--pulse-del, 0s);
+    }
+
+    @keyframes treeBulbPulse {
+      0%, 100% {
+        opacity: 0.52;
+        transform: scale(0.88);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.22);
+      }
+    }
+
+    /* Adornos del árbol */
+    .ornament {
+      transition: filter 0.8s ease;
+    }
+
+    body.spirit-lit .ornament {
+      filter: brightness(1.16) drop-shadow(0 0 4px rgba(255, 224, 150, 0.4));
+    }
+
+    /* Estrella dorada de la punta */
+    .star-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease;
+    }
+
+    .star-rays,
+    .star-aura {
+      opacity: 0.16;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.65);
+      transition: opacity 0.95s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .star-group.is-radiant {
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 14px rgba(252, 218, 120, 0.9));
+    }
+
+    .star-group.is-radiant .star-aura {
+      opacity: 1;
+      transform: scale(1.18);
+      animation: starBreath 3.2s ease-in-out infinite;
+    }
+
+    .star-group.is-radiant .star-rays {
+      opacity: 0.95;
+      transform: scale(1);
+      animation: starRaysGlow 4.4s ease-in-out infinite;
+    }
+
+    @keyframes starBreath {
+      0%, 100% {
+        opacity: 0.72;
+        transform: scale(1.04);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.26);
+      }
+    }
+
+    @keyframes starRaysGlow {
+      0%, 100% {
+        opacity: 0.65;
+        transform: scale(0.94) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.08) rotate(12deg);
+      }
+    }
+
+    /* 3. Título principal */
+    .card-title {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.1vh, 2.75rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.015em;
+      margin-bottom: clamp(8px, 1.3vh, 14px);
+      color: #fff6df;
+      background: linear-gradient(180deg, #ffffff 12%, #f9e4ad 62%, #dfb456 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(236, 192, 92, 0.24));
+      transition: filter 1s ease;
+    }
+
+    body.spirit-lit .card-title {
+      filter: drop-shadow(0 2px 20px rgba(246, 208, 114, 0.44));
+    }
+
+    /* 4. Mensaje institucional cálido */
+    .card-message {
+      position: relative;
+      z-index: 2;
+      max-width: 46ch;
+      margin: 0 auto clamp(10px, 1.6vh, 16px);
+      font-size: clamp(0.86rem, 1.5vh, 0.98rem);
+      font-weight: 400;
+      line-height: 1.6;
+      color: rgba(244, 248, 255, 0.93);
+    }
+
+    /* Bloque de deseos navideños (se despliega suavemente al activar) */
+    .wish-drawer {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-bottom: 0;
+      transition:
+        grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease,
+        margin-bottom 0.5s ease;
+    }
+
+    .wish-drawer.is-visible {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: clamp(10px, 1.6vh, 16px);
+    }
+
+    .wish-drawer-inner {
+      overflow: hidden;
+    }
+
+    .wish-box {
+      padding: clamp(9px, 1.2vh, 12px) clamp(14px, 2vw, 18px);
+      border-radius: 14px;
+      background: linear-gradient(
+        135deg,
+        rgba(235, 196, 108, 0.11) 0%,
+        rgba(179, 29, 44, 0.1) 100%
+      );
+      border: 1px solid rgba(242, 208, 128, 0.28);
+    }
+
+    .wish-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(0.85rem, 1.48vh, 0.97rem);
+      line-height: 1.45;
+      color: var(--gold-soft);
+      min-height: 2.7em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .wish-text.is-changing {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+
+    .wish-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .wish-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(247, 227, 171, 0.28);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .wish-dot.is-active {
+      background: var(--gold-main);
+      transform: scale(1.28);
+      box-shadow: 0 0 8px rgba(240, 200, 108, 0.75);
+    }
+
+    /* 5. Botones de interactividad */
+    .actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: clamp(12px, 1.8vh, 18px);
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: clamp(0.82rem, 1.4vh, 0.91rem);
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      padding: clamp(10px, 1.35vh, 12px) clamp(18px, 2.4vw, 24px);
+      border-radius: 999px;
+      cursor: pointer;
+      transition:
+        transform 0.22s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        opacity 0.35s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--gold-soft);
+      outline-offset: 3px;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Botón principal navideño */
+    .btn-primary {
+      color: var(--snow-pure);
+      border: 1px solid rgba(248, 221, 148, 0.62);
+      background: linear-gradient(135deg, var(--crimson-bright) 0%, var(--crimson-main) 55%, var(--crimson-deep) 100%);
+      box-shadow:
+        0 10px 26px rgba(179, 29, 44, 0.42),
+        0 0 18px rgba(235, 196, 108, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 246, 218, 0.28) 50%,
+        transparent 100%
+      );
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(252, 232, 174, 0.92);
+      box-shadow:
+        0 14px 32px rgba(186, 30, 46, 0.52),
+        0 0 26px rgba(242, 202, 108, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+
+    .btn-primary:hover::after {
+      left: 145%;
+    }
+
+    .btn-primary.is-lit {
+      background: linear-gradient(135deg, rgba(212, 162, 62, 0.28) 0%, rgba(154, 110, 34, 0.34) 100%);
+      color: var(--gold-soft);
+      border-color: rgba(246, 216, 138, 0.6);
+      box-shadow:
+        0 8px 22px rgba(2, 8, 22, 0.4),
+        0 0 18px rgba(240, 200, 108, 0.2);
+    }
+
+    .btn-primary.is-lit:hover {
+      background: linear-gradient(135deg, rgba(226, 178, 76, 0.38) 0%, rgba(172, 124, 40, 0.44) 100%);
+      color: var(--snow-pure);
+      box-shadow:
+        0 10px 26px rgba(2, 8, 22, 0.45),
+        0 0 24px rgba(246, 210, 122, 0.35);
+    }
+
+    /* Botón secundario: Otro deseo navideño */
+    .btn-secondary {
+      display: none;
+      color: var(--snow-pure);
+      border: 1px solid rgba(246, 216, 138, 0.55);
+      background: linear-gradient(135deg, var(--crimson-bright) 0%, var(--crimson-main) 100%);
+      box-shadow:
+        0 8px 22px rgba(179, 29, 44, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .btn-secondary.is-visible {
+      display: inline-flex;
+      animation: fadeSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-soft);
+      box-shadow:
+        0 12px 26px rgba(186, 30, 46, 0.48),
+        0 0 20px rgba(240, 200, 108, 0.26);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* 6. Pie de tarjeta discreto */
+    .card-footer {
+      position: relative;
+      z-index: 2;
+      padding-top: clamp(10px, 1.4vh, 14px);
+      border-top: 1px solid rgba(235, 198, 114, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(0.72rem, 1.25vh, 0.8rem);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(238, 224, 186, 0.82);
+    }
+
+    .footer-star {
+      color: var(--gold-main);
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    /* Ajustes para pantallas móviles verticales */
+    @media (max-width: 520px) {
+      .card {
+        border-radius: 22px;
+        padding: 20px 18px 16px;
+      }
+
+      .card-header {
+        padding: 0 30px;
+        gap: 7px;
+      }
+
+      .header-line {
+        display: none;
+      }
+
+      .header-text {
+        font-size: 0.67rem;
+        letter-spacing: 0.11em;
+      }
+
+      .tree-svg {
+        height: clamp(130px, 21vh, 174px);
+      }
+
+      .actions {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .sound-toggle {
+        top: 13px;
+        right: 13px;
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .garland-bulb-halo,
+      .garland-bulb-glass,
+      .tree-light.is-on .light-halo,
+      .star-group.is-radiant .star-aura,
+      .star-group.is-radiant .star-rays {
+        animation: none;
+      }
+
+      .btn-secondary.is-visible {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Resplandores cálidos ambientales -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Nieve en segundo plano (60fps) -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Guirnalda animada de luces navideñas en la parte superior -->
+  <div class="garland-wrap" aria-hidden="true">
+    <svg class="garland-svg" viewBox="0 0 1440 96" preserveAspectRatio="xMidYMin slice">
+      <defs>
+        <radialGradient id="warmHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff4c7" stop-opacity="0.95"/>
+          <stop offset="42%" stop-color="#f6c762" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#f6c762" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="rubyHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd9dc" stop-opacity="0.9"/>
+          <stop offset="45%" stop-color="#e34252" stop-opacity="0.42"/>
+          <stop offset="100%" stop-color="#e34252" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="ivoryHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+          <stop offset="45%" stop-color="#fae4a6" stop-opacity="0.42"/>
+          <stop offset="100%" stop-color="#fae4a6" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Cable ondulado en tres arcos elegantes -->
+      <path class="garland-wire" d="M -20 8 Q 220 46 480 12 Q 720 48 960 12 Q 1220 46 1460 8"/>
+
+      <!-- Luces generadas dinámicamente a lo largo del cable -->
+      <g id="garland-bulbs"></g>
+    </svg>
+  </div>
+
+  <!-- Escenario principal centrado -->
+  <main class="stage">
+    <article class="card" id="christmas-card" aria-label="Tarjeta navideña de la Facultad de Ingeniería de Sistemas y la Escuela Politécnica Nacional">
+      <!-- Filigranas sutiles en esquinas -->
+      <svg class="corner-ornament corner-tl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 16V4C2 2.9 2.9 2 4 2H16" stroke="#ecd088" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="5.5" cy="5.5" r="1.4" fill="#ecd088"/>
+      </svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 16V4C2 2.9 2.9 2 4 2H16" stroke="#ecd088" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="5.5" cy="5.5" r="1.4" fill="#ecd088"/>
+      </svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 16V4C2 2.9 2.9 2 4 2H16" stroke="#ecd088" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="5.5" cy="5.5" r="1.4" fill="#ecd088"/>
+      </svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 16V4C2 2.9 2.9 2 4 2H16" stroke="#ecd088" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="5.5" cy="5.5" r="1.4" fill="#ecd088"/>
+      </svg>
+
+      <!-- Control discreto para silenciar o activar el sonido -->
+      <button
+        type="button"
+        class="sound-toggle"
+        id="sound-toggle"
+        aria-label="Silenciar sonido navideño"
+        aria-pressed="false"
+        title="Silenciar / activar sonido"
+      >
+        <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M18.6 5.8a9 9 0 0 1 0 12.4"/>
+        </svg>
+        <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <line x1="22" y1="9" x2="16" y2="15"/>
+          <line x1="16" y1="9" x2="22" y2="15"/>
+        </svg>
+      </button>
+
+      <!-- 1. Encabezado institucional -->
+      <header class="card-header">
+        <span class="header-line" aria-hidden="true"></span>
+        <p class="header-text">Facultad de Ingeniería de Sistemas · EPN</p>
+        <span class="header-line right" aria-hidden="true"></span>
+      </header>
+
+      <!-- 2. Ilustración central SVG del árbol de Navidad -->
+      <div class="tree-scene">
+        <svg
+          class="tree-svg"
+          id="christmas-tree"
+          viewBox="0 0 260 225"
+          role="img"
+          aria-label="Árbol de Navidad estilizado con estrella dorada y luces festivas"
+        >
+          <defs>
+            <!-- Aura cálida detrás del árbol -->
+            <radialGradient id="treeAuraGrad" cx="50%" cy="46%" r="50%">
+              <stop offset="0%" stop-color="#f6cf70" stop-opacity="0.34"/>
+              <stop offset="55%" stop-color="#e3ad4b" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#e3ad4b" stop-opacity="0"/>
+            </radialGradient>
+
+            <!-- Degradados elegantes del follaje -->
+            <linearGradient id="pineTier1" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#1e6b58"/>
+              <stop offset="58%" stop-color="#124a3f"/>
+              <stop offset="100%" stop-color="#0b312d"/>
+            </linearGradient>
+            <linearGradient id="pineTier2" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#195c4d"/>
+              <stop offset="60%" stop-color="#0f4138"/>
+              <stop offset="100%" stop-color="#092926"/>
+            </linearGradient>
+            <linearGradient id="pineTier3" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#155144"/>
+              <stop offset="65%" stop-color="#0d3831"/>
+              <stop offset="100%" stop-color="#082321"/>
+            </linearGradient>
+
+            <!-- Base / tronco -->
+            <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5c3824"/>
+              <stop offset="50%" stop-color="#8b593a"/>
+              <stop offset="100%" stop-color="#4e2e1d"/>
+            </linearGradient>
+
+            <!-- Estrella dorada -->
+            <linearGradient id="starGold" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="#fffbe4"/>
+              <stop offset="45%" stop-color="#f8d778"/>
+              <stop offset="100%" stop-color="#c99028"/>
+            </linearGradient>
+
+            <radialGradient id="starGlowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95"/>
+              <stop offset="35%" stop-color="#f8ce64" stop-opacity="0.52"/>
+              <stop offset="70%" stop-color="#e2a63b" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#e2a63b" stop-opacity="0"/>
+            </radialGradient>
+
+            <!-- Esferas navideñas -->
+            <radialGradient id="baubleRed" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ff7a86"/>
+              <stop offset="45%" stop-color="#d42738"/>
+              <stop offset="100%" stop-color="#7c0f1b"/>
+            </radialGradient>
+            <radialGradient id="baubleGold" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fff6d1"/>
+              <stop offset="48%" stop-color="#eac05e"/>
+              <stop offset="100%" stop-color="#9e6d1c"/>
+            </radialGradient>
+            <radialGradient id="baublePearl" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="58%" stop-color="#dce7f8"/>
+              <stop offset="100%" stop-color="#8ea6cb"/>
+            </radialGradient>
+
+            <!-- Halos de luces del árbol -->
+            <radialGradient id="bulbWarm" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff9db" stop-opacity="1"/>
+              <stop offset="45%" stop-color="#f9cf67" stop-opacity="0.62"/>
+              <stop offset="100%" stop-color="#f9cf67" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="bulbRuby" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe5e8" stop-opacity="1"/>
+              <stop offset="45%" stop-color="#ee4355" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#ee4355" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="bulbSnow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="48%" stop-color="#dbeafe" stop-opacity="0.56"/>
+              <stop offset="100%" stop-color="#dbeafe" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Halo ambiental del árbol -->
+          <ellipse class="tree-aura" cx="130" cy="122" rx="92" ry="88" fill="url(#treeAuraGrad)"/>
+
+          <!-- Sombra suave de nieve en la base -->
+          <ellipse cx="130" cy="210" rx="68" ry="8.5" fill="rgba(218, 232, 255, 0.14)"/>
+          <ellipse cx="130" cy="210" rx="40" ry="4.5" fill="rgba(246, 214, 134, 0.14)"/>
+
+          <!-- Tronco -->
+          <path d="M121 186 L139 186 L142 208 Q130 211 118 208 Z" fill="url(#trunkGrad)"/>
+          <rect x="120" y="185" width="20" height="3" rx="1.5" fill="rgba(246, 214, 134, 0.35)"/>
+
+          <!-- Nivel inferior del árbol -->
+          <path
+            d="M130 108 C154 134 182 162 202 184 Q166 196 130 192 Q94 196 58 184 C78 162 106 134 130 108 Z"
+            fill="url(#pineTier3)"
+            stroke="rgba(232, 206, 146, 0.28)"
+            stroke-width="1.1"
+          />
+
+          <!-- Nivel medio del árbol -->
+          <path
+            d="M130 76 C150 98 172 123 186 144 Q158 155 130 151 Q102 155 74 144 C88 123 110 98 130 76 Z"
+            fill="url(#pineTier2)"
+            stroke="rgba(232, 206, 146, 0.32)"
+            stroke-width="1.1"
+          />
+
+          <!-- Nivel superior del árbol -->
+          <path
+            d="M130 44 C144 65 159 87 169 106 Q149 115 130 112 Q111 115 91 106 C101 87 116 65 130 44 Z"
+            fill="url(#pineTier1)"
+            stroke="rgba(242, 218, 158, 0.38)"
+            stroke-width="1.1"
+          />
+
+          <!-- Filo sutil de luz helada en el eje central del árbol -->
+          <path d="M130 47 L130 190" stroke="rgba(255, 250, 232, 0.08)" stroke-width="1.2"/>
+
+          <!-- Cintas doradas festivas ondulando sobre las ramas -->
+          <path class="tree-garland-ribbon" d="M103 94 Q130 108 158 92" fill="none" stroke="#f0ca72" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="tree-garland-ribbon" d="M87 132 Q130 151 174 131" fill="none" stroke="#f0ca72" stroke-width="1.7" stroke-linecap="round"/>
+          <path class="tree-garland-ribbon" d="M72 173 Q130 194 189 172" fill="none" stroke="#f0ca72" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- Esferas decorativas -->
+          <g class="ornaments">
+            <circle class="ornament" cx="116" cy="88" r="4.5" fill="url(#baubleRed)"/>
+            <circle class="ornament" cx="144" cy="96" r="4.2" fill="url(#baubleGold)"/>
+
+            <circle class="ornament" cx="104" cy="128" r="5" fill="url(#baubleGold)"/>
+            <circle class="ornament" cx="132" cy="136" r="5.3" fill="url(#baubleRed)"/>
+            <circle class="ornament" cx="158" cy="126" r="4.6" fill="url(#baublePearl)"/>
+
+            <circle class="ornament" cx="90" cy="168" r="5.4" fill="url(#baubleRed)"/>
+            <circle class="ornament" cx="118" cy="176" r="5.1" fill="url(#baublePearl)"/>
+            <circle class="ornament" cx="146" cy="174" r="5.5" fill="url(#baubleGold)"/>
+            <circle class="ornament" cx="172" cy="166" r="5.2" fill="url(#baubleRed)"/>
+          </g>
+
+          <!-- Luces del árbol (ordenadas de abajo hacia arriba para encendido progresivo) -->
+          <g id="tree-lights">
+            <!-- Nivel inferior -->
+            <g class="tree-light" style="--pulse-dur: 2.7s; --pulse-del: 0.1s;">
+              <circle class="light-halo" cx="76" cy="175" r="12" fill="url(#bulbWarm)"/>
+              <circle cx="76" cy="175" r="3" fill="#fff7d6"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 3.1s; --pulse-del: 0.4s;">
+              <circle class="light-halo" cx="104" cy="182" r="11" fill="url(#bulbSnow)"/>
+              <circle cx="104" cy="182" r="2.8" fill="#ffffff"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 2.5s; --pulse-del: 0.7s;">
+              <circle class="light-halo" cx="132" cy="184" r="12" fill="url(#bulbWarm)"/>
+              <circle cx="132" cy="184" r="3" fill="#fff7d6"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 2.9s; --pulse-del: 0.2s;">
+              <circle class="light-halo" cx="160" cy="180" r="11.5" fill="url(#bulbRuby)"/>
+              <circle cx="160" cy="180" r="2.9" fill="#ffe1e5"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 3.2s; --pulse-del: 0.5s;">
+              <circle class="light-halo" cx="185" cy="173" r="12" fill="url(#bulbWarm)"/>
+              <circle cx="185" cy="173" r="3" fill="#fff7d6"/>
+            </g>
+
+            <!-- Nivel medio -->
+            <g class="tree-light" style="--pulse-dur: 2.6s; --pulse-del: 0.3s;">
+              <circle class="light-halo" cx="90" cy="136" r="11.5" fill="url(#bulbWarm)"/>
+              <circle cx="90" cy="136" r="2.9" fill="#fff7d6"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 3.0s; --pulse-del: 0.8s;">
+              <circle class="light-halo" cx="117" cy="142" r="11" fill="url(#bulbRuby)"/>
+              <circle cx="117" cy="142" r="2.8" fill="#ffe3e6"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 2.4s; --pulse-del: 0.15s;">
+              <circle class="light-halo" cx="145" cy="142" r="12" fill="url(#bulbWarm)"/>
+              <circle cx="145" cy="142" r="3" fill="#fff7d6"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 2.8s; --pulse-del: 0.6s;">
+              <circle class="light-halo" cx="170" cy="134" r="11.5" fill="url(#bulbSnow)"/>
+              <circle cx="170" cy="134" r="2.8" fill="#ffffff"/>
+            </g>
+
+            <!-- Nivel superior -->
+            <g class="tree-light" style="--pulse-dur: 2.9s; --pulse-del: 0.25s;">
+              <circle class="light-halo" cx="105" cy="99" r="11" fill="url(#bulbWarm)"/>
+              <circle cx="105" cy="99" r="2.8" fill="#fff7d6"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 2.5s; --pulse-del: 0.55s;">
+              <circle class="light-halo" cx="130" cy="103" r="12" fill="url(#bulbSnow)"/>
+              <circle cx="130" cy="103" r="2.9" fill="#ffffff"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 3.1s; --pulse-del: 0.1s;">
+              <circle class="light-halo" cx="155" cy="97" r="11.5" fill="url(#bulbWarm)"/>
+              <circle cx="155" cy="97" r="2.8" fill="#fff7d6"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 2.7s; --pulse-del: 0.45s;">
+              <circle class="light-halo" cx="122" cy="72" r="10.5" fill="url(#bulbWarm)"/>
+              <circle cx="122" cy="72" r="2.6" fill="#fff7d6"/>
+            </g>
+            <g class="tree-light" style="--pulse-dur: 2.4s; --pulse-del: 0.75s;">
+              <circle class="light-halo" cx="139" cy="73" r="10.5" fill="url(#bulbRuby)"/>
+              <circle cx="139" cy="73" r="2.6" fill="#ffe1e5"/>
+            </g>
+          </g>
+
+          <!-- Estrella dorada en la punta -->
+          <g class="star-group" id="tree-star">
+            <circle class="star-aura" cx="130" cy="30" r="30" fill="url(#starGlowGrad)"/>
+            <!-- Rayos finos navideños -->
+            <g class="star-rays" stroke="#fff2bf" stroke-linecap="round">
+              <line x1="130" y1="3" x2="130" y2="57" stroke-width="1.3" opacity="0.85"/>
+              <line x1="103" y1="30" x2="157" y2="30" stroke-width="1.3" opacity="0.85"/>
+              <line x1="112" y1="12" x2="148" y2="48" stroke-width="1" opacity="0.55"/>
+              <line x1="148" y1="12" x2="112" y2="48" stroke-width="1" opacity="0.55"/>
+            </g>
+            <!-- Estrella principal de 5 puntas -->
+            <polygon
+              points="130,13 134.5,24 146.5,24.8 137.2,32.5 140.2,44.2 130,37.8 119.8,44.2 122.8,32.5 113.5,24.8 125.5,24"
+              fill="url(#starGold)"
+              stroke="#fff8db"
+              stroke-width="0.9"
+              stroke-linejoin="round"
+            />
+            <!-- Brillo central de la estrella -->
+            <circle cx="130" cy="29.5" r="3.4" fill="#ffffff" opacity="0.85"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 3. Título principal -->
+      <h1 class="card-title">¡Feliz Navidad!</h1>
+
+      <!-- 4. Mensaje cálido institucional -->
+      <p class="card-message">
+        De parte de la Facultad de Ingeniería de Sistemas y la Escuela Politécnica Nacional, te deseamos una Feliz Navidad llena de paz, alegría y unión junto a tus seres queridos. Que el nuevo año traiga salud, éxitos y metas cumplidas.
+      </p>
+
+      <!-- Deseo navideño adicional (se muestra al encender el espíritu navideño) -->
+      <div class="wish-drawer" id="wish-drawer" aria-live="polite">
+        <div class="wish-drawer-inner">
+          <div class="wish-box">
+            <p class="wish-text" id="wish-text"></p>
+            <div class="wish-dots" id="wish-dots" aria-hidden="true">
+              <span class="wish-dot is-active"></span>
+              <span class="wish-dot"></span>
+              <span class="wish-dot"></span>
+              <span class="wish-dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Controles de interactividad -->
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="ignite-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l2.4 6.2L21 10.5l-6.6 2.3L12 19l-2.4-6.2L3 10.5l6.6-2.3L12 2z"/>
+          </svg>
+          <span id="ignite-btn-label">Encender el espíritu navideño</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="wish-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
+            <rect x="2" y="7" width="20" height="5" rx="1"/>
+            <line x1="12" y1="22" x2="12" y2="7"/>
+            <path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"/>
+            <path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>
+          </svg>
+          <span>Otro deseo navideño</span>
+        </button>
+      </div>
+
+      <!-- 6. Pie de tarjeta discreto -->
+      <footer class="card-footer">
+        <span class="footer-star" aria-hidden="true">✦</span>
+        <span>Felices Fiestas · FIS - EPN</span>
+        <span class="footer-star" aria-hidden="true">✦</span>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Capa superior de destellos dorados y estrellas -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. GUIRNALDA SUPERIOR DE LUCES NAVIDEÑAS (SVG)
+         ===================================================================== */
+      function buildGarlandBulbs() {
+        const container = document.getElementById("garland-bulbs");
+        if (!container) return;
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const segments = [
+          { p0: { x: -20, y: 8 }, p1: { x: 220, y: 46 }, p2: { x: 480, y: 12 }, count: 8 },
+          { p0: { x: 480, y: 12 }, p1: { x: 720, y: 48 }, p2: { x: 960, y: 12 }, count: 8 },
+          { p0: { x: 960, y: 12 }, p1: { x: 1220, y: 46 }, p2: { x: 1460, y: 8 }, count: 8 }
+        ];
+
+        const palette = [
+          { halo: "url(#warmHalo)", fill: "#ffe9a8", core: "#fffdf2" },
+          { halo: "url(#ivoryHalo)", fill: "#fff5d6", core: "#ffffff" },
+          { halo: "url(#warmHalo)", fill: "#f7cd6d", core: "#fff9e0" },
+          { halo: "url(#rubyHalo)", fill: "#f26b78", core: "#ffe6e9" }
+        ];
+
+        let idx = 0;
+
+        segments.forEach((seg) => {
+          for (let i = 1; i <= seg.count; i++) {
+            const t = i / (seg.count + 1);
+            const inv = 1 - t;
+            const x = inv * inv * seg.p0.x + 2 * inv * t * seg.p1.x + t * t * seg.p2.x;
+            const y = inv * inv * seg.p0.y + 2 * inv * t * seg.p1.y + t * t * seg.p2.y;
+
+            const theme = palette[idx % palette.length];
+            const dur = (2.8 + (idx % 5) * 0.45).toFixed(2) + "s";
+            const del = ((idx * 0.37) % 3.2).toFixed(2) + "s";
+
+            const g = document.createElementNS(svgNS, "g");
+            g.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+
+            const halo = document.createElementNS(svgNS, "circle");
+            halo.setAttribute("class", "garland-bulb-halo");
+            halo.setAttribute("cx", "0");
+            halo.setAttribute("cy", "10");
+            halo.setAttribute("r", "18");
+            halo.setAttribute("fill", theme.halo);
+            halo.style.setProperty("--dur", dur);
+            halo.style.setProperty("--del", del);
+
+            const socket = document.createElementNS(svgNS, "rect");
+            socket.setAttribute("x", "-2.2");
+            socket.setAttribute("y", "-1");
+            socket.setAttribute("width", "4.4");
+            socket.setAttribute("height", "5");
+            socket.setAttribute("rx", "1");
+            socket.setAttribute("fill", "#8c7246");
+
+            const bulb = document.createElementNS(svgNS, "path");
+            bulb.setAttribute("class", "garland-bulb-glass");
+            bulb.setAttribute("d", "M0 3.6 C3.4 5.5 4.1 10.6 0 13.8 C-4.1 10.6 -3.4 5.5 0 3.6 Z");
+            bulb.setAttribute("fill", theme.fill);
+            bulb.style.setProperty("--dur", dur);
+            bulb.style.setProperty("--del", del);
+
+            const core = document.createElementNS(svgNS, "circle");
+            core.setAttribute("cx", "0");
+            core.setAttribute("cy", "8.6");
+            core.setAttribute("r", "1.5");
+            core.setAttribute("fill", theme.core);
+            core.setAttribute("opacity", "0.9");
+
+            g.appendChild(halo);
+            g.appendChild(socket);
+            g.appendChild(bulb);
+            g.appendChild(core);
+            container.appendChild(g);
+            idx++;
+          }
+        });
+      }
+
+      /* =====================================================================
+         2. NIEVE CAYENDO EN CANVAS A 60FPS (CON PROFUNDIDAD Y VIENTO)
+         ===================================================================== */
+      const snowCanvas = document.getElementById("snow-canvas");
+      const snowCtx = snowCanvas.getContext("2d");
+      const sparkleCanvas = document.getElementById("sparkle-canvas");
+      const sparkleCtx = sparkleCanvas.getContext("2d");
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let snowflakes = [];
+      let bgStars = [];
+      let sparkles = [];
+      let windTarget = 0;
+      let windCurrent = 0;
+
+      function resizeCanvases() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        [snowCanvas, sparkleCanvas].forEach((canvas) => {
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+        });
+
+        snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sparkleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        initSnowflakes();
+        initBackgroundStars();
+      }
+
+      function createSnowflake(randomY) {
+        const depthRand = Math.random();
+        let layer;
+        if (depthRand < 0.48) {
+          layer = 0; // Fondo lejano
+        } else if (depthRand < 0.84) {
+          layer = 1; // Plano medio
+        } else {
+          layer = 2; // Primer plano suave
+        }
+
+        const radius =
+          layer === 0 ? 0.9 + Math.random() * 1.1 :
+          layer === 1 ? 1.8 + Math.random() * 1.6 :
+                        3.2 + Math.random() * 2.4;
+
+        const speedY =
+          layer === 0 ? 16 + Math.random() * 14 :
+          layer === 1 ? 30 + Math.random() * 20 :
+                        46 + Math.random() * 26;
+
+        const opacity =
+          layer === 0 ? 0.25 + Math.random() * 0.25 :
+          layer === 1 ? 0.45 + Math.random() * 0.3 :
+                        0.55 + Math.random() * 0.3;
+
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -12 - Math.random() * 30,
+          r: radius,
+          vy: speedY,
+          vxBase: (Math.random() - 0.5) * (layer === 2 ? 14 : 8),
+          swayAmp: 8 + Math.random() * (layer === 2 ? 22 : 14),
+          swayFreq: 0.4 + Math.random() * 0.8,
+          phase: Math.random() * Math.PI * 2,
+          opacity,
+          layer
+        };
+      }
+
+      function initSnowflakes() {
+        const areaFactor = Math.min(Math.max((width * height) / 14500, 48), 135);
+        const count = prefersReducedMotion ? Math.floor(areaFactor * 0.45) : Math.floor(areaFactor);
+        snowflakes = [];
+        for (let i = 0; i < count; i++) {
+          snowflakes.push(createSnowflake(true));
+        }
+      }
+
+      function initBackgroundStars() {
+        const count = Math.min(Math.max(Math.floor(width / 26), 24), 56);
+        bgStars = [];
+        for (let i = 0; i < count; i++) {
+          bgStars.push({
+            x: Math.random() * width,
+            y: Math.random() * height * 0.72,
+            r: 0.6 + Math.random() * 1.1,
+            baseAlpha: 0.16 + Math.random() * 0.38,
+            speed: 0.8 + Math.random() * 1.8,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      /* =====================================================================
+         3. DESTELLOS DORADOS Y ESTRELLAS ALREDEDOR DE LA TARJETA
+         ===================================================================== */
+      function spawnSparkleBurst(intensity) {
+        const cardEl = document.getElementById("christmas-card");
+        const rect = cardEl ? cardEl.getBoundingClientRect() : {
+          left: width * 0.25,
+          top: height * 0.15,
+          width: width * 0.5,
+          height: height * 0.7
+        };
+
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height * 0.42;
+        const total = intensity === "full" ? 78 : 34;
+
+        const colors = ["#fff8dc", "#f9d97c", "#ecc054", "#ffffff", "#f6a6b0"];
+
+        for (let i = 0; i < total; i++) {
+          // Mezcla de origen: alrededor del borde de la tarjeta y cerca de la estrella del árbol
+          const aroundPerimeter = i < total * 0.68;
+          let sx, sy, angle;
+
+          if (aroundPerimeter) {
+            const side = Math.floor(Math.random() * 4);
+            const t = Math.random();
+            if (side === 0) {
+              sx = rect.left + t * rect.width;
+              sy = rect.top + 8;
+            } else if (side === 1) {
+              sx = rect.left + rect.width - 8;
+              sy = rect.top + t * rect.height;
+            } else if (side === 2) {
+              sx = rect.left + t * rect.width;
+              sy = rect.top + rect.height - 8;
+            } else {
+              sx = rect.left + 8;
+              sy = rect.top + t * rect.height;
+            }
+            angle = Math.atan2(sy - cy, sx - cx) + (Math.random() - 0.5) * 0.75;
+          } else {
+            sx = cx + (Math.random() - 0.5) * 48;
+            sy = rect.top + rect.height * 0.22 + (Math.random() - 0.5) * 32;
+            angle = Math.random() * Math.PI * 2;
+          }
+
+          const speed = (aroundPerimeter ? 38 : 54) + Math.random() * (intensity === "full" ? 118 : 74);
+          const isStar = Math.random() < 0.58;
+
+          sparkles.push({
+            x: sx,
+            y: sy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 18,
+            size: isStar ? 4.2 + Math.random() * 5.8 : 1.8 + Math.random() * 2.8,
+            rotation: Math.random() * Math.PI,
+            vRot: (Math.random() - 0.5) * 2.4,
+            life: 0,
+            maxLife: 1.25 + Math.random() * 1.15,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            isStar,
+            twinklePhase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function drawFourPointStar(ctx, x, y, r, rot) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        const inner = r * 0.28;
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? r : inner;
+          const a = (i * Math.PI) / 4;
+          const px = Math.cos(a) * rad;
+          const py = Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let lastTime = performance.now();
+
+      function animate(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        const elapsed = now / 1000;
+
+        /* --- Fondo: estrellas sutiles y nieve --- */
+        snowCtx.clearRect(0, 0, width, height);
+
+        // Estrellas tenues en el cielo nocturno
+        for (let i = 0; i < bgStars.length; i++) {
+          const st = bgStars[i];
+          const twinkle = 0.55 + 0.45 * Math.sin(elapsed * st.speed + st.phase);
+          snowCtx.fillStyle = `rgba(248, 236, 198, ${(st.baseAlpha * twinkle).toFixed(3)})`;
+          snowCtx.beginPath();
+          snowCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          snowCtx.fill();
+        }
+
+        // Viento suave orgánico
+        const naturalBreeze = Math.sin(elapsed * 0.35) * 14 + Math.cos(elapsed * 0.19) * 8;
+        windCurrent += (windTarget + naturalBreeze - windCurrent) * Math.min(dt * 1.8, 1);
+
+        for (let i = 0; i < snowflakes.length; i++) {
+          const f = snowflakes[i];
+          const motionScale = prefersReducedMotion ? 0.3 : 1;
+          const sway = Math.sin(elapsed * f.swayFreq + f.phase) * f.swayAmp;
+
+          f.y += f.vy * dt * motionScale;
+          f.x += (f.vxBase + sway * 0.42 + windCurrent * (0.35 + f.layer * 0.35)) * dt * motionScale;
+
+          if (f.y > height + 14) {
+            f.y = -12;
+            f.x = Math.random() * width;
+          } else if (f.x > width + 18) {
+            f.x = -14;
+          } else if (f.x < -18) {
+            f.x = width + 14;
+          }
+
+          if (f.layer === 2) {
+            const grad = snowCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+            grad.addColorStop(0, `rgba(255, 255, 255, ${f.opacity.toFixed(2)})`);
+            grad.addColorStop(0.55, `rgba(235, 244, 255, ${(f.opacity * 0.55).toFixed(2)})`);
+            grad.addColorStop(1, "rgba(235, 244, 255, 0)");
+            snowCtx.fillStyle = grad;
+            snowCtx.beginPath();
+            snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            snowCtx.fill();
+          } else {
+            snowCtx.fillStyle = `rgba(244, 249, 255, ${f.opacity.toFixed(2)})`;
+            snowCtx.beginPath();
+            snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            snowCtx.fill();
+          }
+        }
+
+        /* --- Frente: destellos dorados y estrellas --- */
+        sparkleCtx.clearRect(0, 0, width, height);
+
+        if (sparkles.length > 0) {
+          for (let i = sparkles.length - 1; i >= 0; i--) {
+            const p = sparkles[i];
+            p.life += dt;
+            if (p.life >= p.maxLife) {
+              sparkles.splice(i, 1);
+              continue;
+            }
+
+            const progress = p.life / p.maxLife;
+            const drag = Math.pow(0.26, dt);
+            p.vx *= drag;
+            p.vy = p.vy * drag + 12 * dt; // Caída muy delicada y flotante
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.rotation += p.vRot * dt;
+
+            const fadeIn = Math.min(progress / 0.14, 1);
+            const fadeOut = 1 - Math.pow(Math.max(0, (progress - 0.35) / 0.65), 1.6);
+            const shimmer = 0.72 + 0.28 * Math.sin(elapsed * 14 + p.twinklePhase);
+            const alpha = Math.max(0, fadeIn * fadeOut * shimmer);
+
+            sparkleCtx.save();
+            sparkleCtx.globalAlpha = alpha;
+            sparkleCtx.fillStyle = p.color;
+            sparkleCtx.shadowColor = "rgba(248, 212, 118, 0.85)";
+            sparkleCtx.shadowBlur = p.isStar ? 10 : 6;
+
+            if (p.isStar) {
+              drawFourPointStar(sparkleCtx, p.x, p.y, p.size * (0.75 + 0.35 * fadeIn), p.rotation);
+            } else {
+              sparkleCtx.beginPath();
+              sparkleCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              sparkleCtx.fill();
+            }
+            sparkleCtx.restore();
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      /* =====================================================================
+         4. TINTINEO NAVIDEÑO SUAVE CON WEB AUDIO API (100% OFFLINE)
+         ===================================================================== */
+      let audioCtx = null;
+      let masterGain = null;
+      let isMuted = false;
+
+      function ensureAudioContext() {
+        if (isMuted) return null;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.24;
+          masterGain.connect(audioCtx.destination);
+        }
+
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playBellNote(ctx, freq, startTime, duration, volume) {
+        const oscMain = ctx.createOscillator();
+        const oscHarmonic = ctx.createOscillator();
+        const oscSparkle = ctx.createOscillator();
+
+        const noteGain = ctx.createGain();
+        const harmGain = ctx.createGain();
+        const sparkleGain = ctx.createGain();
+
+        oscMain.type = "sine";
+        oscMain.frequency.setValueAtTime(freq, startTime);
+
+        oscHarmonic.type = "triangle";
+        oscHarmonic.frequency.setValueAtTime(freq * 2, startTime);
+
+        oscSparkle.type = "sine";
+        oscSparkle.frequency.setValueAtTime(freq * 3, startTime);
+
+        // Envolvente de campana suave y cálida
+        noteGain.gain.setValueAtTime(0.0001, startTime);
+        noteGain.gain.linearRampToValueAtTime(volume, startTime + 0.016);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        harmGain.gain.setValueAtTime(0.0001, startTime);
+        harmGain.gain.linearRampToValueAtTime(volume * 0.18, startTime + 0.012);
+        harmGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.48);
+
+        sparkleGain.gain.setValueAtTime(0.0001, startTime);
+        sparkleGain.gain.linearRampToValueAtTime(volume * 0.06, startTime + 0.01);
+        sparkleGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.28);
+
+        oscMain.connect(noteGain);
+        oscHarmonic.connect(harmGain);
+        oscSparkle.connect(sparkleGain);
+
+        noteGain.connect(masterGain);
+        harmGain.connect(masterGain);
+        sparkleGain.connect(masterGain);
+
+        oscMain.start(startTime);
+        oscHarmonic.start(startTime);
+        oscSparkle.start(startTime);
+
+        oscMain.stop(startTime + duration + 0.05);
+        oscHarmonic.stop(startTime + duration + 0.05);
+        oscSparkle.stop(startTime + duration + 0.05);
+      }
+
+      function playFestiveChime(style) {
+        if (isMuted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + 0.02;
+
+        if (style === "full") {
+          // Arpegio navideño cálido en Sol mayor con novena (celesta / campanitas)
+          const notes = [
+            { f: 783.99, t: 0.0,  d: 1.35, v: 0.42 }, // G5
+            { f: 987.77, t: 0.13, d: 1.35, v: 0.42 }, // B5
+            { f: 1174.66, t: 0.26, d: 1.4,  v: 0.45 }, // D6
+            { f: 1479.98, t: 0.40, d: 1.5,  v: 0.42 }, // F#6
+            { f: 1567.98, t: 0.56, d: 1.9,  v: 0.48 }, // G6
+            { f: 1975.53, t: 0.72, d: 1.7,  v: 0.24 }  // B6 brillo final
+          ];
+          notes.forEach((n) => playBellNote(ctx, n.f, now + n.t, n.d, n.v));
+        } else {
+          // Tintineo corto al cambiar de deseo navideño
+          playBellNote(ctx, 1174.66, now, 0.9, 0.34);        // D6
+          playBellNote(ctx, 1567.98, now + 0.11, 1.15, 0.38); // G6
+        }
+      }
+
+      /* =====================================================================
+         5. INTERACTIVIDAD NAVIDEÑA Y DESEOS
+         ===================================================================== */
+      const wishes = [
+        "“Que la luz de esta Navidad ilumine tu hogar con serenidad, gratitud y esperanza.”",
+        "“Que cada abrazo compartido en estas fiestas se convierta en un recuerdo inolvidable.”",
+        "“Brindamos por un Año Nuevo colmado de salud, nuevos comienzos y grandes alegrías.”",
+        "“Que la paz, la unión y la armonía acompañen cada paso que des en el año que llega.”"
+      ];
+
+      let spiritActivated = false;
+      let currentWishIndex = 0;
+      let lightTimers = [];
+
+      const igniteBtn = document.getElementById("ignite-btn");
+      const igniteBtnLabel = document.getElementById("ignite-btn-label");
+      const wishBtn = document.getElementById("wish-btn");
+      const wishDrawer = document.getElementById("wish-drawer");
+      const wishText = document.getElementById("wish-text");
+      const wishDots = Array.from(document.querySelectorAll(".wish-dot"));
+      const soundToggle = document.getElementById("sound-toggle");
+      const treeLights = Array.from(document.querySelectorAll("#tree-lights .tree-light"));
+      const treeStar = document.getElementById("tree-star");
+
+      function updateWishDots(activeIdx) {
+        wishDots.forEach((dot, i) => {
+          dot.classList.toggle("is-active", i === activeIdx);
+        });
+      }
+
+      function showWish(index, animateSwap) {
+        if (!animateSwap) {
+          wishText.textContent = wishes[index];
+          updateWishDots(index);
+          return;
+        }
+
+        wishText.classList.add("is-changing");
+        window.setTimeout(() => {
+          wishText.textContent = wishes[index];
+          updateWishDots(index);
+          wishText.classList.remove("is-changing");
+        }, 220);
+      }
+
+      function igniteChristmasSpirit() {
+        if (!spiritActivated) {
+          spiritActivated = true;
+          document.body.classList.add("spirit-lit");
+
+          // Limpiar temporizadores previos por seguridad
+          lightTimers.forEach((id) => clearTimeout(id));
+          lightTimers = [];
+
+          // Encender progresivamente las luces del árbol de abajo hacia arriba
+          treeLights.forEach((bulb, index) => {
+            const timerId = window.setTimeout(() => {
+              bulb.classList.add("is-on");
+            }, index * 65);
+            lightTimers.push(timerId);
+          });
+
+          // Hacer brillar la estrella dorada al llegar la luz a la cima
+          const starTimer = window.setTimeout(() => {
+            treeStar.classList.add("is-radiant");
+          }, treeLights.length * 65 + 70);
+          lightTimers.push(starTimer);
+
+          // Mostrar el primer deseo y el botón secundario
+          showWish(currentWishIndex, false);
+          wishDrawer.classList.add("is-visible");
+          wishBtn.classList.add("is-visible");
+
+          // Actualizar apariencia del botón principal para permitir revivir el brillo
+          igniteBtn.classList.add("is-lit");
+          igniteBtnLabel.textContent = "Revivir el brillo";
+
+          spawnSparkleBurst("full");
+          playFestiveChime("full");
+        } else {
+          // Volver a lanzar una ráfaga de destellos dorados y tintineo
+          spawnSparkleBurst("full");
+          playFestiveChime("full");
+        }
+      }
+
+      function cycleWish() {
+        currentWishIndex = (currentWishIndex + 1) % wishes.length;
+        showWish(currentWishIndex, true);
+        spawnSparkleBurst("soft");
+        playFestiveChime("soft");
+      }
+
+      function toggleSound() {
+        isMuted = !isMuted;
+        soundToggle.classList.toggle("is-muted", isMuted);
+        soundToggle.setAttribute("aria-pressed", String(isMuted));
+        soundToggle.setAttribute(
+          "aria-label",
+          isMuted ? "Activar sonido navideño" : "Silenciar sonido navideño"
+        );
+
+        if (masterGain && audioCtx) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setTargetAtTime(isMuted ? 0.0001 : 0.24, now, 0.03);
+        }
+      }
+
+      igniteBtn.addEventListener("click", igniteChristmasSpirit);
+      wishBtn.addEventListener("click", cycleWish);
+      soundToggle.addEventListener("click", toggleSound);
+
+      // Brisa muy sutil al mover el puntero en escritorio
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          const normX = e.clientX / Math.max(width, 1) - 0.5;
+          windTarget = normX * 26;
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("resize", resizeCanvases, { passive: true });
+
+      // Inicialización
+      buildGarlandBulbs();
+      resizeCanvases();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

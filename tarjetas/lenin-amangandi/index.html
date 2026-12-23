@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Navidad · Computación EPN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="luces" id="luces" aria-hidden="true"></div>
+<div id="nieve" aria-hidden="true"></div>
+
+<!-- Decoración de fondo: pingüino (guiño a Linux) y ventana azul con café (guiño a Windows) -->
+<div class="fondo" aria-hidden="true">
+  <div class="suelo"></div>
+  <svg class="pinguino" viewBox="0 0 160 200">
+    <ellipse cx="58" cy="187" rx="24" ry="9" fill="#ffad33"/><ellipse cx="104" cy="187" rx="24" ry="9" fill="#ffad33"/>
+    <path d="M38 105Q5 135 14 160Q35 150 45 130M122 105Q155 135 146 160Q125 150 115 130" fill="#26324d"/>
+    <ellipse cx="80" cy="118" rx="52" ry="72" fill="#26324d"/><ellipse cx="80" cy="134" rx="36" ry="50" fill="#f7f9fc"/>
+    <ellipse cx="64" cy="83" rx="14" ry="16" fill="#f7f9fc"/><ellipse cx="96" cy="83" rx="14" ry="16" fill="#f7f9fc"/>
+    <circle cx="66" cy="85" r="5" fill="#111"/><circle cx="94" cy="85" r="5" fill="#111"/>
+    <path d="M67 99Q80 92 93 99L80 111Z" fill="#ffad33"/>
+    <path d="M42 115Q80 132 118 115L117 129Q80 146 43 129Z" fill="#3aa57c"/><path d="M97 130L112 165L96 169L87 136Z" fill="#3aa57c"/>
+    <path d="M44 62Q62 8 112 26Q132 34 137 58Q122 46 112 51L116 63Q80 45 44 62Z" fill="#d23f4f"/>
+    <path d="M42 64Q80 43 118 64" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="137" cy="60" r="10" fill="#fff"/>
+  </svg>
+  <svg class="ventana" viewBox="0 0 180 200">
+    <path d="M20 170V75Q20 12 90 12T160 75V170Z" fill="#3b82d6" stroke="#cfe6ff" stroke-width="9"/>
+    <path d="M90 14V170M22 98H158" stroke="#cfe6ff" stroke-width="6"/>
+    <path d="M42 70L65 38M108 130L142 92" stroke="#fff" stroke-width="5" opacity=".45" stroke-linecap="round"/>
+    <rect x="8" y="168" width="164" height="16" rx="6" fill="#cfe6ff"/>
+    <path d="M107 131h38l-5 37h-28Z" fill="#fff8ee"/><path d="M143 139q18 2 12 15q-4 8-15 5" fill="none" stroke="#fff8ee" stroke-width="6"/>
+    <ellipse cx="126" cy="132" rx="19" ry="4" fill="#6f432a"/><rect x="111" y="144" width="30" height="12" fill="#d23f4f"/>
+    <path d="M118 123q-9-10 0-19t0-19M134 123q-9-10 0-19t0-19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+  </svg>
+</div>
+
+<header>
+  <h1>Ciencias de la Computación · EPN</h1>
+  <p id="pista">Tienes un mensaje cifrado. Haz clic en el sobre.</p>
+</header>
+
+<main>
+  <!-- Escena 1 y 2: sobre (frente y reverso) -->
+  <section id="escenaSobre" class="escena activa">
+    <div class="sobre" id="sobre">
+      <button class="cara frente" id="frente">
+        <span class="solapa"></span>
+        <span class="candado">🔒</span>
+        <span class="para">Para: profes y estudiantes<br>De: 127.0.0.1 🎄</span>
+      </button>
+      <div class="cara reverso">
+        <p>🔑 La llave está aquí atrás. ¡Rasca!</p>
+        <div class="rasca">
+          <div class="secreto"><span>🗝️</span><code>feliz navidad 123</code></div>
+          <canvas id="lienzo" width="360" height="130" tabindex="0" aria-label="Zona para rascar. Presiona Enter para revelar la clave"></canvas>
+        </div>
+        <button class="boton" id="irTerminal" hidden>Usar la llave en la terminal →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Escena 3: terminal -->
+  <section id="escenaTerminal" class="escena">
+    <div class="terminal">
+      <div class="barra"><i></i><i></i><i></i><span>estudiante@epn: ~/navidad</span></div>
+      <div class="pantalla">
+        <div id="salida" aria-live="polite">
+          <p>$ GET /carta HTTP/1.1</p>
+          <p class="error">401 Unauthorized: se requiere la llave.</p>
+        </div>
+        <form id="formulario" autocomplete="off">
+          <label for="clave">$ llave:</label>
+          <input id="clave" type="text" spellcheck="false" autocapitalize="off">
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Escena 4: carta -->
+  <section id="escenaCarta" class="escena">
+    <article class="carta">
+      <div class="col arbol">
+        <svg viewBox="0 0 200 250" role="img" aria-label="Árbol navideño con luces">
+          <rect x="86" y="205" width="28" height="30" rx="5" fill="#a9714b"/>
+          <path d="M100 95 L180 212 Q100 232 20 212Z" fill="#2f8f6b"/>
+          <path d="M100 60 L164 160 Q100 178 36 160Z" fill="#3aa57c"/>
+          <path d="M100 30 L148 108 Q100 124 52 108Z" fill="#48b98d"/>
+          <path d="M70 100 Q105 118 135 96M55 150 Q105 172 150 143M38 202 Q105 222 165 192" fill="none" stroke="#fff3c4" stroke-width="2.5" opacity=".7"/>
+          <g class="foquitos">
+            <circle cx="90" cy="78" r="6"/><circle cx="115" cy="88" r="6"/><circle cx="73" cy="104" r="6"/>
+            <circle cx="102" cy="110" r="6"/><circle cx="130" cy="101" r="6"/><circle cx="82" cy="135" r="6"/>
+            <circle cx="118" cy="140" r="6"/><circle cx="58" cy="153" r="6"/><circle cx="143" cy="149" r="6"/>
+            <circle cx="100" cy="165" r="6"/><circle cx="70" cy="190" r="6"/><circle cx="131" cy="191" r="6"/>
+            <circle cx="42" cy="203" r="6"/><circle cx="100" cy="212" r="6"/><circle cx="160" cy="197" r="6"/>
+          </g>
+          <path class="estrella" d="M100 6 L107 23 L125 24 L111 36 L116 54 L100 44 L84 54 L89 36 L75 24 L93 23Z" fill="#ffc94d"/>
+        </svg>
+        <p class="estado">201 Created</p>
+      </div>
+      <div class="col">
+        <h2><span>¡Feliz</span> <em>Navidad!</em></h2>
+        <p class="dedicatoria">Para <b class="v">profesores</b> y <b class="c">estudiantes</b></p>
+        <p class="mensaje">Si este año fuera un proyecto de software, seguramente tendría algunos <i class="m">bugs</i>, varias actualizaciones pendientes y más de una noche sin dormir. Pero gracias al esfuerzo de <b class="v">profesores</b> y <b class="c">estudiantes</b>, hemos conseguido que el resultado sea un éxito.</p>
+        <p class="deseo">Que esta Navidad nuestra felicidad tenga conexión permanente, nuestros mejores recuerdos se almacenen para siempre y Santa entregue todos los regalos con estado <span>201 Created</span>.</p>
+        <p class="cierre">¡Felices fiestas a toda la comunidad de Computación!</p>
+        <p class="rubrica" id="nombre"></p>
+        <p class="firma">Ciencias de la Computación · Escuela Politécnica Nacional</p>
+        <div class="acciones">
+          <button class="boton" id="reiniciar">↻ Volver a empezar</button>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

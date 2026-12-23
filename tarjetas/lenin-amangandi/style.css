@@ -1,0 +1,664 @@
+
+/* ===== FUENTES ===== */
+:root {
+  --titulo: "Trebuchet MS", sans-serif;
+  --texto: "Trebuchet MS", sans-serif;
+  --deseo: "Trebuchet MS", sans-serif;
+  --firma: "Trebuchet MS", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: system-ui, sans-serif;
+  color: #f4f7fb;
+  background: radial-gradient(circle at 50% 0, #17346b, #050b1c 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  text-align: center;
+  margin-top: 18px;
+  padding: 0 16px;
+  font-family: Consolas, monospace;
+}
+
+h1 {
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  color: #ffd166;
+}
+
+header p {
+  margin-top: 8px;
+  color: #9fb4d8;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 10px 20px;
+}
+
+.escena {
+  display: none;
+  width: min(720px, 100%);
+}
+
+.escena.activa {
+  display: block;
+  animation: entrar 1s cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes entrar {
+  from {
+    transform: translateX(-110vw);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.escena.salir {
+  animation: salir .6s ease-in forwards;
+}
+
+@keyframes salir {
+  to {
+    transform: translateX(110vw);
+    opacity: 0;
+  }
+}
+
+/* ===== SOBRE ===== */
+#escenaSobre {
+  perspective: 1200px;
+}
+
+.sobre {
+  position: relative;
+  width: min(560px, 100%);
+  aspect-ratio: 16 / 10;
+  margin: auto;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+}
+
+.sobre.girado {
+  transform: rotateY(180deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 20px 50px #0009;
+  background: #b3202e;
+  overflow: hidden;
+}
+
+.frente {
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  width: 100%;
+}
+
+.solapa {
+  position: absolute;
+  inset: 0 0 45% 0;
+  background: #d23342;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.candado {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  translate: -50% -50%;
+  font-size: 2.4rem;
+  background: #ffd166;
+  border-radius: 50%;
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+}
+
+.para {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  text-align: left;
+  font: 0.95rem Consolas, monospace;
+}
+
+.reverso {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  background: #146b45;
+  text-align: center;
+}
+
+.rasca {
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  width: min(360px, 100%);
+  aspect-ratio: 36 / 13;
+}
+
+.secreto {
+  position: absolute;
+  inset: 0;
+  background: #fff8e7;
+  color: #14213d;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity .6s;
+}
+
+canvas.listo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boton {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #ffd166;
+  color: #14213d;
+}
+
+/* ===== TERMINAL ===== */
+.terminal {
+  background: #04110a;
+  border: 1px solid #2bd67b;
+  border-radius: 12px;
+  box-shadow: 0 0 40px #2bd67b55;
+  font-family: Consolas, monospace;
+  color: #5cff9d;
+  overflow: hidden;
+}
+
+.barra {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 10px;
+  background: #12261b;
+}
+
+.barra i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f56;
+}
+
+.barra i:nth-child(2) {
+  background: #ffbd2e;
+}
+
+.barra i:nth-child(3) {
+  background: #27c93f;
+}
+
+.barra span {
+  margin-left: 8px;
+  font-size: .85rem;
+  color: #bfe9d0;
+}
+
+.pantalla {
+  padding: 20px;
+  min-height: 260px;
+  line-height: 1.9;
+}
+
+.error {
+  color: #ff7b7b;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed #5cff9d;
+  color: #fff;
+  font: inherit;
+  outline: 0;
+}
+
+/* ===== CARTA NAVIDEÑA ===== */
+#escenaCarta {
+  width: min(740px, 100%);
+}
+
+.carta {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  background: linear-gradient(135deg, #fffaf0, #fdf0ee 55%, #edf7f4);
+  color: #34405a;
+  border: 0;
+  border-radius: 28px;
+  padding: 14px 20px;
+  gap: 20px;
+  box-shadow:
+    0 0 0 6px #e8838a,
+    0 0 0 11px #fff3c4,
+    0 24px 60px #0008;
+  transform-origin: left;
+  animation: desplegar 1.2s .5s both;
+
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  text-align: justify;
+  line-height: 1.5;
+}
+
+@keyframes desplegar {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.col {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  line-height: 1.5;
+}
+
+.carta .col:not(.arbol) {
+  flex: 1;
+  gap: 8px;
+}
+
+.arbol {
+  flex: 0 1 200px;
+  align-items: center;
+  margin: auto;
+}
+
+pre {
+  font: 700 1.3rem / 1.25 Consolas, monospace;
+  color: #146b45;
+}
+
+.estado {
+  font: 700 16px "Trebuchet MS", sans-serif;
+  background: #22795a;
+  color: #fff;
+  padding: 2px 14px;
+  border-radius: 20px;
+}
+
+.carta h2 {
+  font: 700 16px / 1.5 "Trebuchet MS", sans-serif;
+  color: #b3202e;
+}
+
+.carta h2 span {
+  color: #c4475a;
+}
+
+.carta h2 em {
+  font-style: normal;
+  color: #22795a;
+}
+
+.dedicatoria {
+  font: 500 16px / 1.5 "Trebuchet MS", sans-serif;
+  background: #fff;
+  border-radius: 30px;
+  padding: 4px 14px;
+  align-self: center;
+}
+
+.mensaje {
+  max-width: 500px;
+  font: 500 16px / 1.5 "Trebuchet MS", sans-serif;
+  text-align: justify;
+}
+
+.deseo {
+  font: 500 16px / 1.5 "Trebuchet MS", sans-serif;
+  color: #22795a;
+  border-block: 2px dashed #e8b4b8;
+  padding: 8px 4px;
+  text-align: justify;
+}
+
+.deseo span {
+  color: #a8476b;
+  white-space: nowrap;
+}
+
+.cierre {
+  font: 500 16px / 1.5 "Trebuchet MS", sans-serif;
+  color: #2a6f97;
+  text-align: justify;
+}
+
+.rubrica {
+  font: 500 16px / 1.5 "Trebuchet MS", sans-serif;
+  color: #c4475a;
+  align-self: flex-end;
+  padding-right: 12px;
+}
+
+.firma {
+  font: 500 16px / 1.5 "Trebuchet MS", sans-serif;
+  color: #6b6f85;
+}
+
+.carta b,
+.carta i {
+  font-weight: 700;
+  font-style: normal;
+}
+
+.v {
+  color: #22795a;
+}
+
+.c {
+  color: #2a6f97;
+}
+
+.m {
+  color: #a8476b;
+}
+
+.carta .boton {
+  align-self: center;
+  border-radius: 30px;
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  text-align: center;
+}
+
+.arbol svg {
+  width: 100%;
+  max-width: 200px;
+}
+
+/* ===== LUCES DEL ÁRBOL ===== */
+.foquitos circle {
+  fill: #ff6b7a;
+  animation: foco 1.4s steps(1) infinite;
+}
+
+.foquitos circle:nth-child(3n+2) {
+  fill: #ffd166;
+  animation-delay: -.47s;
+}
+
+.foquitos circle:nth-child(3n) {
+  fill: #6fd3f7;
+  animation-delay: -.94s;
+}
+
+@keyframes foco {
+  0% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px #fff);
+  }
+  55% {
+    opacity: .25;
+    filter: none;
+  }
+}
+
+.estrella {
+  animation: brillo 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes brillo {
+  to {
+    filter: drop-shadow(0 0 10px #ffd166);
+  }
+}
+
+/* ===== LUCES NAVIDEÑAS ===== */
+.luces {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  border-top: 3px solid #234;
+  z-index: 2;
+}
+
+.luces b {
+  width: 14px;
+  height: 22px;
+  margin-top: 6px;
+  border-radius: 50%;
+  color: #ff4d5e;
+  background: currentColor;
+  box-shadow: 0 0 16px 5px currentColor;
+  animation: titilar 1.2s infinite alternate;
+}
+
+.luces b:nth-child(4n+2) {
+  color: #ffd166;
+  animation-delay: .3s;
+}
+
+.luces b:nth-child(4n+3) {
+  color: #3ddc84;
+  animation-delay: .6s;
+}
+
+.luces b:nth-child(4n) {
+  color: #4cc9f0;
+  animation-delay: .9s;
+}
+
+@keyframes titilar {
+  to {
+    opacity: .25;
+    box-shadow: 0 0 3px currentColor;
+  }
+}
+
+/* ===== NIEVE ===== */
+#nieve span {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  animation: caer linear infinite;
+}
+
+@keyframes caer {
+  to {
+    transform: translate(40px, 110vh);
+  }
+}
+
+/* ===== FONDO TEMÁTICO ===== */
+header,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.fondo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.suelo {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -70px;
+  height: 120px;
+  border-radius: 50%;
+  background: #dcecff;
+}
+
+.pinguino {
+  position: absolute;
+  left: 3vw;
+  bottom: 22px;
+  width: clamp(80px, 14vw, 180px);
+}
+
+.ventana {
+  position: absolute;
+  right: 3vw;
+  bottom: 30px;
+  width: clamp(85px, 15vw, 195px);
+}
+
+/* ===== ACCIONES ===== */
+.acciones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#guardar {
+  background: #cfe8dc;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .carta {
+    flex-wrap: wrap;
+  }
+
+  .carta .col:not(.arbol) {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .reverso p {
+    font-size: .8rem;
+  }
+
+  .secreto {
+    font-size: 1.1rem;
+  }
+
+  .reverso {
+    gap: 6px;
+  }
+
+  .boton {
+    padding: 6px 12px;
+  }
+}
+
+/* ===== UNIFICACIÓN FINAL DE TIPOGRAFÍA ===== */
+.carta,
+.carta *:not(svg):not(path):not(circle) {
+  font-family: "Trebuchet MS", sans-serif;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.carta h2,
+.carta p,
+.carta span,
+.carta b,
+.carta i,
+.carta em,
+.carta strong,
+.carta .dedicatoria,
+.carta .mensaje,
+.carta .deseo,
+.carta .cierre,
+.carta .rubrica,
+.carta .firma,
+.carta .estado {
+  font-size: 16px;
+}
+
+.carta p,
+.carta .mensaje,
+.carta .deseo,
+.carta .cierre {
+  text-align: justify;
+}
+
+.carta .boton {
+  font-size: 16px;
+  text-align: center;
+}
+
+
+/* ===== TÍTULO FELIZ NAVIDAD ===== */
+.carta h2 {
+    width: 100%;
+    text-align: center;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    font-style: normal;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}

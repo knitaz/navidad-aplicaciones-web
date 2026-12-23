@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjeta navideña · Aplicaciones Web · FIS EPN</title>
+<meta property="og:title" content="¡Vota por mi tarjeta navideña!">
+<meta property="og:description" content="Reto navideño de Aplicaciones Web · FIS-EPN. Mira la tarjeta y vota por tu favorita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1a2b;--ink:#f4efe6;--mute:#b9c4d6;--green:#2f9e6e;--line:#26405f;--gold:#f2c14e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.info{flex:1;min-width:160px}
+.info h1{font-family:Fraunces,Georgia,serif;font-size:18px;margin:0;line-height:1.2}
+.info p{margin:0;color:var(--mute);font-size:13px}
+.btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:0 14px;font-size:14px}
+.btn.vote{background:var(--green);border-color:var(--green);color:#fff}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav{display:flex;gap:6px}
+iframe{flex:1;width:100%;border:0;background:#000}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="btn" href="index.html#tarjetas" aria-label="Ver todas las tarjetas">← Todas</a>
+  <div class="info"><h1 id="titulo">Tarjeta navideña</h1><p id="autor"></p></div>
+  <div class="nav">
+    <a class="btn" id="ant" aria-label="Tarjeta anterior">‹</a>
+    <a class="btn" id="sig" aria-label="Tarjeta siguiente">›</a>
+  </div>
+  <button class="btn" type="button" id="compartir">Compartir</button>
+  <a class="btn vote" id="votar">🗳️ Votar</a>
+</div>
+<iframe id="marco" title="Tarjeta navideña" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe>
+<div class="toast" id="toast" role="status"></div>
+<script src="tarjetas.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+function mostrar() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  let i = TARJETAS.findIndex((t) => t.id === id); if (i < 0) i = 0;
+  const t = TARJETAS[i];
+  document.title = `${t.titulo} · ${t.autor} · Tarjetas navideñas FIS EPN`;
+  $('#titulo').textContent = t.titulo;
+  $('#autor').textContent = `por ${t.autor}` + (t.ia ? ` · IA: ${t.ia}` : '');
+  $('#marco').src = `tarjetas/${t.id}/index.html`;
+  $('#marco').title = `Tarjeta «${t.titulo}» de ${t.autor}`;
+  $('#ant').href = '#' + TARJETAS[(i - 1 + TARJETAS.length) % TARJETAS.length].id;
+  $('#sig').href = '#' + TARJETAS[(i + 1) % TARJETAS.length].id;
+  const v = enlaceVoto(t), b = $('#votar');
+  if (v) { b.href = v; b.target = '_blank'; b.rel = 'noopener'; b.removeAttribute('aria-disabled'); }
+  else { b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); b.title = 'La votación se abrirá muy pronto'; }
+  $('#compartir').dataset.id = t.id;
+}
+window.addEventListener('hashchange', mostrar); mostrar();
+function toast(m) { const el = $('#toast'); el.textContent = m; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
+$('#compartir').addEventListener('click', async () => {
+  const t = TARJETAS.find((x) => x.id === $('#compartir').dataset.id);
+  const url = location.href, texto = `🎄 Vota por la tarjeta navideña de ${t.autor} en el reto de Aplicaciones Web de la FIS-EPN:`;
+  if (navigator.share) { try { await navigator.share({ title: t.titulo, text: texto, url }); return; } catch (_) {} }
+  try { await navigator.clipboard.writeText(texto + ' ' + url); toast('Enlace copiado'); }
+  catch (_) { window.open('https://wa.me/?text=' + encodeURIComponent(texto + ' ' + url), '_blank', 'noopener'); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Navidad, 200 OK</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center;color:#fdf6e3;font-family:Georgia,serif;background:radial-gradient(circle at 50% 40%,#3b2a6b,#171238 60%,#0c0a24)}
+h1{font:italic 400 clamp(2.1rem,8vw,3.8rem) Georgia,serif;text-shadow:0 0 28px #ffcf7099}
+canvas{width:min(92vw,56vh);aspect-ratio:1;cursor:pointer}
+.base{margin-top:-48px;position:relative;width:min(70vw,42vh);padding:18px 10px;border-radius:10px 10px 28px 28px;background:linear-gradient(90deg,#5a1822,#b23a48 45%,#5a1822);border-top:6px solid #e8b95b;box-shadow:0 18px 40px #0008;font:700 .9rem ui-monospace,monospace;color:#ffe3a3}
+p{min-height:3em;max-width:30em;line-height:1.5}
+button{font:700 1rem ui-monospace,monospace;padding:12px 24px;border:0;border-radius:30px;background:#e8b95b;color:#171238;cursor:pointer;box-shadow:0 0 22px #e8b95b66}
+button:focus-visible{outline:3px solid #8ee6b0;outline-offset:3px}
+.luces{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #fff3}
+.luces i{width:10px;height:15px;border-radius:50%;background:#ffd166;box-shadow:0 0 14px 4px #ffd166;animation:luz 1.2s infinite alternate}
+.luces i:nth-child(3n){background:#ff6b6b;box-shadow:0 0 14px 4px #ff6b6b;animation-delay:.4s}
+.luces i:nth-child(3n+1){background:#8ee6b0;box-shadow:0 0 14px 4px #8ee6b0;animation-delay:.8s}
+@keyframes luz{to{opacity:.3}}
+.copo{position:fixed;top:-30px;opacity:.55;pointer-events:none;animation:caer linear infinite}
+@keyframes caer{to{transform:translate(40px,110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="luces"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1>Feliz Navidad</h1>
+<canvas id="c" width="600" height="600" aria-label="Bola de nieve con un árbol de luces frente al Pichincha"></canvas>
+<div class="base">GET /navidad → 200 OK</div>
+<p id="msg" aria-live="polite">Agita la bola para recibir un deseo.</p>
+<button id="agitar">Agitar la bola</button>
+<p id="firma"></p>
+<script>
+const NOMBRE = "la clase de Aplicaciones Web, EPN";
+const $ = s => document.querySelector(s);
+$("#firma").textContent = "Con cariño, " + NOMBRE;
+const x = $("#c").getContext("2d"), al = Math.random, TAU = Math.PI*2;
+const deseos = [
+  "Que tu año compile a la primera.",
+  "Que ningún CORS se interponga entre tú y los que quieres.",
+  "Que tus mejores recuerdos tengan persistencia, como en MongoDB.",
+  "Que la paz de tu casa responda siempre 200 OK.",
+  "Que en 2027 hagas commit de muchos momentos felices."
+];
+const nieve = Array.from({length:240}, () => ({x:al()*600, y:al()*600, r:1+al()*2.6, v:.3+al()*.8, dx:0, dy:0}));
+const estrellas = Array.from({length:70}, () => [al()*600, al()*330, al()*7]);
+let n = 0, fuerza = 0;
+
+function circulo(a, b, r, c, brillo = 0) {
+  x.fillStyle = c; x.shadowColor = c; x.shadowBlur = brillo;
+  x.beginPath(); x.arc(a, b, r, 0, TAU); x.fill();
+  x.shadowBlur = 0;
+}
+function monte(c, puntos) {
+  x.fillStyle = c; x.beginPath(); x.moveTo(0, 600);
+  puntos.forEach(p => x.lineTo(...p));
+  x.lineTo(600, 600); x.fill();
+}
+
+function dibujar(ms) {
+  x.clearRect(0,0,600,600);
+  x.save();
+  x.beginPath(); x.arc(300,300,285,0,TAU); x.clip();
+  const cielo = x.createLinearGradient(0,0,0,600);
+  cielo.addColorStop(0,"#0b1440"); cielo.addColorStop(.6,"#35488f"); cielo.addColorStop(.8,"#c97b8e");
+  x.fillStyle = cielo; x.fillRect(0,0,600,600);
+  estrellas.forEach(([a,b,f]) => circulo(a, b, .7+Math.abs(Math.sin(ms/700+f)), "#fff8"));
+  circulo(445,135,34,"#fff1c4",40);
+  circulo(432,128,30,"#1c2a66");
+  monte("#2b3370", [[0,430],[90,370],[170,300],[215,325],[260,290],[360,400],[470,350],[600,420]]);
+  monte("#e9ecff", [[140,330],[170,300],[215,325],[260,290],[292,325],[262,318],[240,340],[212,333],[185,343],[170,322]]);
+  monte("#dfe6ff", [[0,480],[150,450],[300,475],[450,445],[600,485]]);
+
+  x.fillStyle = "#6b4226"; x.fillRect(287,440,26,42);
+  for (let i = 0; i < 4; i++) {
+    const y = 185 + i*62, w = 55 + i*27;
+    x.fillStyle = ["#2f8f6b","#27795c","#20664e","#195441"][i];
+    x.beginPath(); x.moveTo(300,y-45);
+    x.quadraticCurveTo(300+w*.5, y+35, 300+w, y+72);
+    x.quadraticCurveTo(300, y+95, 300-w, y+72);
+    x.quadraticCurveTo(300-w*.5, y+35, 300, y-45);
+    x.fill();
+  }
+  for (let i = 0; i < 46; i++) {
+    const t = i/46, a = t*TAU*5 + ms/1600;
+    if (Math.sin(a) < 0) continue;
+    circulo(300+Math.cos(a)*(14+t*118), 170+t*280+Math.sin(a)*12, 4.5,
+      ["#ffd166","#ff6b6b","#8ee6ff"][i%3], 16);
+  }
+  x.font = "bold 46px serif"; x.textAlign = "center";
+  x.fillStyle = "#ffd166"; x.shadowColor = "#ffd166"; x.shadowBlur = 25 + 12*Math.sin(ms/300);
+  x.fillText("★", 300, 153);
+  x.shadowBlur = 0;
+  x.font = "bold 20px monospace";
+  [["{ }",195,478,"#b23a48"],["</>",250,495,"#2f6fb2"],[";",390,488,"#c78b23"]].forEach(([g,a,b,c]) => {
+    x.fillStyle = c; x.fillRect(a-22,b-18,44,34);
+    x.fillStyle = "#fff"; x.fillText(g,a,b+6);
+  });
+
+  fuerza *= .985;
+  nieve.forEach(f => {
+    f.dx = f.dx*.97 + (al()-.5)*fuerza;
+    f.dy = f.dy*.97 + (al()-.5)*fuerza;
+    f.x = (f.x + f.dx + Math.sin(ms/900+f.r*9)*.3 + 600) % 600;
+    f.y = (f.y + f.dy + f.v + 600) % 600;
+    circulo(f.x, f.y, f.r, "#fffd");
+  });
+  x.restore();
+
+  x.lineWidth = 5; x.strokeStyle = "#cfe0ff99";
+  x.beginPath(); x.arc(300,300,286,0,TAU); x.stroke();
+  x.lineWidth = 14; x.lineCap = "round"; x.strokeStyle = "#fff5";
+  x.beginPath(); x.arc(300,300,255,3.5,4.3); x.stroke();
+  requestAnimationFrame(dibujar);
+}
+requestAnimationFrame(dibujar);
+
+for (let i = 0; i < 35; i++) {
+  const c = document.createElement("span");
+  c.className = "copo"; c.textContent = "❄";
+  c.style.cssText = `left:${al()*96}%;font-size:${8+al()*12}px;animation-duration:${7+al()*8}s;animation-delay:-${al()*14}s`;
+  document.body.appendChild(c);
+}
+
+let audio;
+function campanas() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    let t = audio.currentTime;
+    [659,659,659,659,659,659,659,784,523,587,659].forEach((f, i) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = f;
+      g.gain.setValueAtTime(.14, t);
+      g.gain.exponentialRampToValueAtTime(.001, t+.5);
+      o.connect(g).connect(audio.destination);
+      o.start(t); o.stop(t+.5);
+      t += [.25,.25,.5,.25,.25,.5,.25,.25,.38,.12,.8][i];
+    });
+  } catch (e) { console.warn("Sin audio", e); }
+}
+function agitar() {
+  fuerza = 3;
+  $("#msg").textContent = deseos[n++ % deseos.length];
+  campanas();
+}
+$("#agitar").onclick = agitar;
+$("#c").onclick = agitar;
+</script>
+</body>
+</html>

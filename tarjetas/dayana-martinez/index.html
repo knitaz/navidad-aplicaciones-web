@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183c31"><title>Un abrazo navideño para la FIS</title>
+<link rel="stylesheet" href="styles.css"><script src="recursos/escena_datos.js" defer></script><script src="script.js" defer></script>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<div class="light-wire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="bar"><div class="brand"><span>✳</span> Un detalle para la FIS</div><div class="tools"><button id="music" class="small-btn" aria-pressed="false">♫ <span>Activar música</span></button><button id="secret" class="dots" aria-expanded="false" aria-controls="exportMenu" aria-label="Más opciones">•••</button><div id="exportMenu" class="menu" hidden><strong>Guarda este detalle</strong><button id="png">↓ Guardar imagen PNG</button><button id="pdf">▤ Guardar como PDF</button><button id="video">● Grabar video</button><span>Video: elige esta pestaña o ventana cuando el navegador lo solicite.</span></div></div></header>
+<main class="layout">
+<section class="intro"><div class="eyebrow"><span>✦</span> UNA NAVIDAD CON CARIÑO</div><h1>Para la familia <em>FIS</em><span class="spark">✳</span></h1><p>Entre códigos, sueños y amistad, siempre hay algo bonito que celebrar.</p><div class="divider"><span></span> ♥ <span></span></div><p class="hint">Una sorpresa navideña te espera <span>↗</span></p><button id="open" class="primary">Abrir mi tarjeta <span>✦</span></button><button id="close" class="back" hidden>← Cerrar mensaje</button><p class="status" id="status" aria-live="polite"></p></section>
+<section class="scene" aria-label="Tarjeta navideña con árbol, regalos y un muñeco de jengibre"><div class="tape left"></div><div class="tape right"></div>
+<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 690" role="img" aria-labelledby="artTitle artDesc">
+<title id="artTitle">Un abrazo navideño para la FIS</title><desc id="artDesc">Tarjeta de papel con árbol navideño, un muñeco de jengibre y muchos regalos.</desc>
+<defs><pattern id="paper" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 1h1 M5 7h1" stroke="#805f40" opacity=".13"/></pattern><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#f4dac8" stroke-width=".8" stroke-dasharray="3 5" opacity=".3"/></pattern><filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="5" stdDeviation="2" flood-color="#3f271d" flood-opacity=".23"/></filter></defs>
+<rect width="590" height="690" rx="8" fill="#a4302d"/><rect x="15" y="15" width="560" height="660" fill="#f9efdd"/><rect x="26" y="26" width="538" height="638" fill="#b53e36"/><rect x="26" y="26" width="538" height="638" fill="url(#grid)"/><rect x="39" y="39" width="512" height="612" rx="3" fill="#f9f0de"/><rect x="39" y="39" width="512" height="612" fill="url(#paper)"/><rect x="49" y="49" width="492" height="592" rx="2" fill="none" stroke="#bd8b73" stroke-width="1.5" stroke-dasharray="5 6"/>
+<!-- guirnalda -->
+<path d="M52 85 Q290 150 538 85" fill="none" stroke="#547051" stroke-width="3"/><g fill="#e6b761"><circle cx="104" cy="100" r="5"/><circle cx="205" cy="116" r="5"/><circle cx="305" cy="120" r="5"/><circle cx="410" cy="112" r="5"/><circle cx="490" cy="98" r="5"/></g><g fill="#b53e36"><circle cx="153" cy="110" r="5"/><circle cx="255" cy="119" r="5"/><circle cx="359" cy="117" r="5"/><circle cx="450" cy="106" r="5"/></g>
+<text x="295" y="164" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" letter-spacing="3" fill="#527155">UN DETALLE PARA NUESTRA</text><text x="295" y="211" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-style="italic" fill="#a6312d">familia FIS</text><text x="295" y="239" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#a67b45">✦ &nbsp; Feliz Navidad &nbsp; ✦</text>
+<!-- Ilustración navideña sin fondo, creada a partir de las referencias -->
+<image id="escenaNavidena" x="73" y="247" width="444" height="282" preserveAspectRatio="xMidYMid meet" href="recursos/escena_navidad.png"/>
+<g fill="#d1a852" font-family="Georgia,serif" font-size="24"><text x="111" y="271">✦</text><text x="458" y="258">✳</text><text x="492" y="339">✧</text></g>
+<path d="M74 530q220 15 442 0" fill="none" stroke="#d0b999"/><text x="295" y="563" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="11" letter-spacing="2" fill="#9b6653">HECHO CON CARIÑO Y UN POQUITO DE CÓDIGO</text><text x="295" y="592" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#a9312e">♥ &nbsp; EPN · FIS &nbsp; ♥</text>
+<!-- mensaje se muestra al tocar el botón -->
+<g id="messageLayer" visibility="hidden"><rect x="68" y="258" width="454" height="315" rx="7" fill="#efe1c9" opacity=".98" filter="url(#shadow)"/><rect x="78" y="268" width="434" height="295" rx="3" fill="#fff8e9" stroke="#b57e66" stroke-dasharray="5 5"/><text x="295" y="306" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" letter-spacing="2" fill="#6d8365">PARA CADA ESTUDIANTE DE LA FIS</text><text x="295" y="350" text-anchor="middle" font-family="Georgia,serif" font-size="31" font-style="italic" fill="#a7322e">¡Felices fiestas!</text><text x="295" y="393" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#344b39"><tspan x="295">Que esta Navidad les regale</tspan><tspan x="295" dy="28">descanso, abrazos y alegría.</tspan><tspan x="295" dy="36">Que sus sueños sigan creciendo</tspan><tspan x="295" dy="28">y su código siempre compile. ✨</tspan></text><text x="295" y="525" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#a7322e">♥</text></g>
+</svg><div class="under">✳ &nbsp; UN ABRAZO NAVIDEÑO PARA TI &nbsp; ✳</div></section>
+</main><footer><span>HECHO CON ♥ PARA LA FIS</span><span>ESCUELA POLITÉCNICA NACIONAL &nbsp; ✦</span></footer>
+</body></html>

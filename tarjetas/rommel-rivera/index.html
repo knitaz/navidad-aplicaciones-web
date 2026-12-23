@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>200 OK - Felices Fiestas EPN</title>
+  <style>
+    :root {
+      --bg-dark: #0b1320;
+      --card-bg: rgba(17, 25, 40, 0.82);
+      --border: rgba(255, 255, 255, 0.12);
+      --green: #22c55e;
+      --red: #ef4444;
+      --gold: #facc15;
+      --blue: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #16243d 0%, var(--bg-dark) 75%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      overflow: hidden;
+      padding: 1.5rem;
+    }
+
+    .lights {
+      position: fixed;
+      top: -10px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .bulb {
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      animation: glow 2s infinite alternate;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 3px;
+      width: 8px;
+      height: 6px;
+      background: #334155;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: var(--red); box-shadow: 0 0 16px var(--red); animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: var(--green); box-shadow: 0 0 16px var(--green); animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: var(--gold); box-shadow: 0 0 16px var(--gold); animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: var(--blue); box-shadow: 0 0 16px var(--blue); animation-delay: 1.2s; }
+
+    @keyframes glow {
+      from { opacity: 0.45; transform: translateY(0); }
+      to { opacity: 1; transform: translateY(2px); }
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .flake {
+      position: absolute;
+      top: -10px;
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) translateX(25px);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.2rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border);
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #facc15; }
+    .dot.g { background: #22c55e; }
+
+    .status {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .content {
+      padding: 2rem 1.8rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(90deg, #ffffff, #cbd5e1, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .code-box {
+      text-align: left;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      margin-bottom: 1.5rem;
+    }
+
+    .kw { color: #c084fc; }
+    .str { color: #4ade80; }
+    .prop { color: #38bdf8; }
+    .num { color: #facc15; }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    button {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+    }
+
+    .toast {
+      margin-top: 1.2rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer {
+      padding: 0.85rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.02);
+    }
+  </style>
+</head>
+<body>
+  <div class="lights" id="lights"></div>
+  <div class="snow" id="snow"></div>
+
+  <main class="card">
+    <header class="topbar">
+      <div class="dots">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+      </div>
+      <span>navidad-epn.html</span>
+      <span class="status">HTTP 200 OK</span>
+    </header>
+
+    <section class="content">
+      <span class="badge">Aplicaciones Web · FIS - EPN</span>
+      <h1>¡Felices Fiestas!</h1>
+      <p class="subtitle">
+        Cerramos el semestre sin hacer deploy un viernes 24 y logrando centrar este div a la primera.
+      </p>
+
+      <div class="code-box">
+        <div><span class="prop">Access-Control-Allow-Origin</span>: <span class="str">"*"</span>;</div>
+        <div><span class="kw">db</span>.semestre.updateOne(</div>
+        <div>&nbsp;&nbsp;{ <span class="prop">estres</span>: <span class="num">100</span> },</div>
+        <div>&nbsp;&nbsp;{ <span class="prop">$set</span>: { <span class="prop">vacaciones</span>: <span class="kw">true</span>, <span class="prop">erroresCORS</span>: <span class="num">0</span> } }</div>
+        <div>);</div>
+      </div>
+
+      <div class="actions">
+        <button id="deployBtn">Deploy 2027 a Producción</button>
+      </div>
+
+      <div class="toast" id="toast">
+        Build exitoso (0 warnings). Que el próximo semestre todo compile en el primer intento.
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Status: 418 I'm a Chocolate Caliente</span>
+      <span>EPN · 2026</span>
+    </footer>
+  </main>
+
+  <script>
+    const lights = document.getElementById('lights');
+    for (let i = 0; i < 18; i++) {
+      const bulb = document.createElement('div');
+      bulb.className = 'bulb';
+      lights.appendChild(bulb);
+    }
+
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 45; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'flake';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.opacity = Math.random() * 0.7 + 0.3;
+      const size = Math.random() * 5 + 3;
+      flake.style.width = size + 'px';
+      flake.style.height = size + 'px';
+      flake.style.animationDuration = Math.random() * 6 + 5 + 's';
+      flake.style.animationDelay = Math.random() * 5 + 's';
+      snow.appendChild(flake);
+    }
+
+    document.getElementById('deployBtn').addEventListener('click', () => {
+      document.getElementById('toast').classList.add('show');
+    });
+
+    console.log('%c[EPN-FIS] Si abriste DevTools para revisar esto, mereces puntos extra.', 'color: #22c55e; font-weight: bold;');
+  </script>
+</body>
+</html>
