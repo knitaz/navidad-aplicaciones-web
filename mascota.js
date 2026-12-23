@@ -26,6 +26,7 @@
   .ih-wrap.on .ih-guy{transform:translateY(8px)}
   .ih-wrap.on .ih-guy img{animation:ih-saludo 4s ease-in-out 1.2s infinite;transform-origin:50% 100%}
   @keyframes ih-saludo{0%,72%,100%{transform:rotate(0)}78%{transform:rotate(-5deg)}86%{transform:rotate(4deg)}92%{transform:rotate(-2deg)}}
+  .ih-izq .ih-guy img{scale:-1 1}
   @media (max-width:600px){.ih-guy img{height:190px}.ih-bubble{width:190px;margin-bottom:96px}.ih-bubble p{font-size:14px}.ih-btn{font-size:14px}}
   @media (prefers-reduced-motion:reduce){.ih-guy,.ih-bubble{transition:none}.ih-wrap.on .ih-guy img{animation:none}}
   `;
@@ -42,7 +43,7 @@
       <a class="ih-btn ih-redes" href="${REDES}" target="_blank" rel="noopener">Sígueme: @elingehernan</a>
     </div>
     <button class="ih-guy" type="button" aria-label="El Inge Hernán: mostrar u ocultar el mensaje para votar">
-      <img src="img/elingehernan.webp?v=2" alt="" width="426" height="999">
+      <img src="img/elingehernan.webp?v=3" alt="" width="600" height="913">
     </button>`;
   document.body.appendChild(wrap);
 
